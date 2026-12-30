@@ -125,7 +125,7 @@ class _MarketScreenState extends State<MarketScreen> {
                       onLogout: () async {
                         wallet.clearDevProfile();
                         await auth.logout();
-                        if (!mounted) return;
+                        if (!context.mounted) return;
                         Navigator.pushReplacementNamed(context, '/login');
                       },
                     ),

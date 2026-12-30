@@ -221,7 +221,7 @@ class _HistoryPageState extends State<HistoryPage> {
                     onLogout: () async {
                       wallet.clearDevProfile();
                       await auth.logout();
-                      if (!mounted) return;
+                      if (!context.mounted) return;
                       Navigator.pushReplacementNamed(context, '/login');
                     },
                   ),

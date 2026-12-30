@@ -254,7 +254,7 @@ class _HomePageState extends State<HomePage> {
                       onLogout: () async {
                         wallet.clearDevProfile();
                         await auth.logout();
-                        if (!mounted) return;
+                        if (!context.mounted) return;
                         Navigator.pushReplacementNamed(context, '/start');
                       },
                     ),
@@ -289,7 +289,7 @@ class _HomePageState extends State<HomePage> {
                             return;
                           }
                           await Clipboard.setData(ClipboardData(text: address));
-                          if (!mounted) return;
+                          if (!context.mounted) return;
                           ScaffoldMessenger.of(context).showSnackBar(
                             SnackBar(
                               backgroundColor: isDark

@@ -94,10 +94,9 @@ class _LoginPageState extends State<LoginPage> {
 
   Future<void> _checkBiometrics({required bool allowAutoPrompt}) async {
     try {
+      final auth = AuthScope.of(context);
       final avail = await BiometricFace.isAvailable();
       final loginName = _loginCtrl.text.trim();
-
-      final auth = AuthScope.of(context);
 
       // Button visibility should not depend on per-user biometric setup.
       // We still try to resolve the best userId to pass to native code.
@@ -211,6 +210,7 @@ class _LoginPageState extends State<LoginPage> {
         final vaultKeyB64 =
             (res['vaultKeyB64'] as String?) ?? (res['secretB64'] as String?);
         if (vaultKeyB64 == null || vaultKeyB64.isEmpty) {
+          if (!mounted) return;
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(
               content: Text('Биометрия не вернула ключ разблокировки'),
@@ -225,6 +225,7 @@ class _LoginPageState extends State<LoginPage> {
         if (usernameToUse.isEmpty) {
           final restored = await auth.tryRestoreSession();
           if (restored == null) {
+            if (!mounted) return;
             ScaffoldMessenger.of(context).showSnackBar(
               const SnackBar(
                 content: Text('Введите никнейм для входа по биометрии'),
@@ -238,6 +239,7 @@ class _LoginPageState extends State<LoginPage> {
 
         final user = await auth.loginWithBiometrics(username: usernameToUse);
         if (user == null) {
+          if (!mounted) return;
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(
               content: Text('Пользователь не найден на устройстве'),
@@ -256,6 +258,7 @@ class _LoginPageState extends State<LoginPage> {
         return;
       }
 
+      if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text(
@@ -266,6 +269,7 @@ class _LoginPageState extends State<LoginPage> {
     } on PlatformException catch (e) {
       if (e.code == 'biometric_migration_required') {
         // Migration is actionable even for auto-trigger.
+        if (!mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
             content: Text('Биометрию нужно включить заново в настройках'),
@@ -274,6 +278,7 @@ class _LoginPageState extends State<LoginPage> {
       } else if (e.code == 'no_wrapped_dek') {
         // If auto-triggered and biometrics aren't enabled for this user, stay silent.
         if (!auto) {
+          if (!mounted) return;
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(
               content: Text('Биометрия не включена для этого пользователя'),
@@ -281,11 +286,13 @@ class _LoginPageState extends State<LoginPage> {
           );
         }
       } else {
+        if (!mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text('Ошибка биометрии: ${e.message ?? e.code}')),
         );
       }
     } catch (e) {
+      if (!mounted) return;
       ScaffoldMessenger.of(
         context,
       ).showSnackBar(SnackBar(content: Text('Ошибка биометрии: $e')));

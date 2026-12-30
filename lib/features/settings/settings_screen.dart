@@ -278,6 +278,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         );
                         return;
                       }
+                      if (!context.mounted) return;
 
                       final password = await showDialog<String>(
                         context: context,
@@ -354,6 +355,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                               userId: activeUserId,
                             );
                           }
+                          if (!context.mounted) return;
                           ScaffoldMessenger.of(context).showSnackBar(
                             const SnackBar(
                               content: Text('Биометрия успешно включена'),
@@ -376,7 +378,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       }
                     } finally {
                       try {
-                        FocusScope.of(context).unfocus();
+                        if (context.mounted) FocusScope.of(context).unfocus();
                       } catch (_) {}
                       await Future.delayed(const Duration(milliseconds: 100));
                       controller.dispose();
