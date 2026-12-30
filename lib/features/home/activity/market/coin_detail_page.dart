@@ -1,7 +1,6 @@
 // home/activity/market/coin_detail_page.dart
 import 'dart:async';
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:http/http.dart' as http;
 import 'dart:convert';
 
@@ -219,14 +218,14 @@ class _CoinDetailPageState extends State<CoinDetailPage> {
           children: [
             Text(
               widget.symbol,
-              style: GoogleFonts.inter(
+              style: TextStyle(fontFamily: 'Inter', 
                 color: primaryTextColor,
                 fontWeight: FontWeight.w700,
               ),
             ),
             Text(
               widget.name,
-              style: GoogleFonts.inter(color: mutedTextColor, fontSize: 12),
+              style: TextStyle(fontFamily: 'Inter', color: mutedTextColor, fontSize: 12),
             ),
           ],
         ),
@@ -239,7 +238,7 @@ class _CoinDetailPageState extends State<CoinDetailPage> {
             const SizedBox(height: 8),
             Text(
               '$priceText \$',
-              style: GoogleFonts.inter(
+              style: TextStyle(fontFamily: 'Inter', 
                 color: primaryTextColor,
                 fontSize: 28,
                 fontWeight: FontWeight.w700,
@@ -248,7 +247,7 @@ class _CoinDetailPageState extends State<CoinDetailPage> {
             const SizedBox(height: 6),
             Text(
               changeText,
-              style: GoogleFonts.inter(
+              style: TextStyle(fontFamily: 'Inter', 
                 color: _change == null
                     ? const Color(0xFF8E99C0)
                     : isNegative
@@ -295,7 +294,7 @@ class _CoinDetailPageState extends State<CoinDetailPage> {
                       ? Center(
                           child: Text(
                             _error ?? 'Нет данных для графика',
-                            style: GoogleFonts.inter(
+                            style: TextStyle(fontFamily: 'Inter', 
                               color: const Color(0xFF8E99C0),
                             ),
                           ),
@@ -354,7 +353,7 @@ class _CoinDetailPageState extends State<CoinDetailPage> {
               Text(
                 'Нажмите на график, чтобы увидеть цену в этот момент',
                 textAlign: TextAlign.center,
-                style: GoogleFonts.inter(
+                style: TextStyle(fontFamily: 'Inter', 
                   color: mutedTextColor,
                   fontSize: 12,
                 ),
@@ -415,7 +414,7 @@ class _CoinDetailPageState extends State<CoinDetailPage> {
             const SizedBox(height: 22),
             Text(
               'История операций',
-              style: GoogleFonts.inter(
+              style: TextStyle(fontFamily: 'Inter', 
                 color: primaryTextColor,
                 fontSize: 18,
                 fontWeight: FontWeight.w700,
@@ -424,13 +423,13 @@ class _CoinDetailPageState extends State<CoinDetailPage> {
             const SizedBox(height: 6),
             Text(
               'Последние транзакции по ${widget.symbol}',
-              style: GoogleFonts.inter(color: mutedTextColor, fontSize: 13),
+              style: TextStyle(fontFamily: 'Inter', color: mutedTextColor, fontSize: 13),
             ),
             if (wallet.historyError != null) ...[
               const SizedBox(height: 10),
               Text(
                 'Не удалось загрузить историю: ${wallet.historyError}',
-                style: GoogleFonts.inter(
+                style: TextStyle(fontFamily: 'Inter', 
                   color: const Color(0xFFFF8F8F),
                   fontSize: 12,
                 ),
@@ -507,7 +506,7 @@ class _TokenHistoryList extends StatelessWidget {
             const SizedBox(height: 10),
             Text(
               'Нет операций по $symbol',
-              style: GoogleFonts.inter(
+              style: TextStyle(fontFamily: 'Inter', 
                 color: primaryTextColor,
                 fontWeight: FontWeight.w600,
               ),
@@ -516,7 +515,7 @@ class _TokenHistoryList extends StatelessWidget {
             Text(
               'Отправки и поступления сохраняются локально.',
               textAlign: TextAlign.center,
-              style: GoogleFonts.inter(
+              style: TextStyle(fontFamily: 'Inter', 
                 color: isDark ? const Color(0xFF7C86B2) : mutedTextColor,
                 fontSize: 12,
               ),
@@ -558,7 +557,7 @@ class _TokenHistoryList extends StatelessWidget {
             isIncoming
                 ? 'Получение ${entry.tokenSymbol}'
                 : 'Отправка ${entry.tokenSymbol}',
-            style: GoogleFonts.inter(
+            style: TextStyle(fontFamily: 'Inter', 
               color: primaryTextColor,
               fontWeight: FontWeight.w600,
               fontSize: 14,
@@ -566,14 +565,14 @@ class _TokenHistoryList extends StatelessWidget {
           ),
           subtitle: Text(
             _formatHistorySubtitle(entry.timestamp, note),
-            style: GoogleFonts.inter(
+            style: TextStyle(fontFamily: 'Inter', 
               color: isDark ? const Color(0xFF7C86B2) : mutedTextColor,
               fontSize: 12,
             ),
           ),
           trailing: Text(
             '$amountSign${_formatNumber(entry.amount, precision: 6)} ${entry.tokenSymbol}',
-            style: GoogleFonts.inter(
+            style: TextStyle(fontFamily: 'Inter', 
               color: amountColor,
               fontWeight: FontWeight.w600,
               fontSize: 13,
@@ -640,7 +639,7 @@ class _BalanceFrame extends StatelessWidget {
               child: Center(
                 child: Text(
                   symbol.substring(0, 1),
-                  style: GoogleFonts.inter(
+                  style: TextStyle(fontFamily: 'Inter', 
                     color: Colors.white,
                     fontWeight: FontWeight.w800,
                     fontSize: 18,
@@ -655,7 +654,7 @@ class _BalanceFrame extends StatelessWidget {
                 children: [
                   Text(
                     name,
-                    style: GoogleFonts.inter(
+                    style: TextStyle(fontFamily: 'Inter', 
                       color: primaryTextColor,
                       fontWeight: FontWeight.w700,
                     ),
@@ -663,7 +662,7 @@ class _BalanceFrame extends StatelessWidget {
                   const SizedBox(height: 4),
                   Text(
                     amountLabel,
-                    style: GoogleFonts.inter(
+                    style: TextStyle(fontFamily: 'Inter', 
                       color: const Color(0xFF9FB1FF),
                       fontSize: 12,
                     ),
@@ -676,7 +675,7 @@ class _BalanceFrame extends StatelessWidget {
               children: [
                 Text(
                   usdLabel,
-                  style: GoogleFonts.inter(
+                  style: TextStyle(fontFamily: 'Inter', 
                     color: primaryTextColor,
                     fontWeight: FontWeight.w700,
                     fontSize: 16,
@@ -685,7 +684,7 @@ class _BalanceFrame extends StatelessWidget {
                 const SizedBox(height: 2),
                 Text(
                   'Мой баланс',
-                  style: GoogleFonts.inter(color: mutedTextColor, fontSize: 12),
+                  style: TextStyle(fontFamily: 'Inter', color: mutedTextColor, fontSize: 12),
                 ),
               ],
             ),
@@ -796,7 +795,7 @@ class _QuickActionButton extends StatelessWidget {
           const SizedBox(height: 10),
           Text(
             label,
-            style: GoogleFonts.inter(
+            style: TextStyle(fontFamily: 'Inter', 
               fontSize: 13,
               fontWeight: FontWeight.w500,
               letterSpacing: .1,
@@ -845,7 +844,7 @@ class _TimeRangeButton extends StatelessWidget {
           ),
           child: Text(
             label,
-            style: GoogleFonts.inter(color: color, fontWeight: FontWeight.w600),
+            style: TextStyle(fontFamily: 'Inter', color: color, fontWeight: FontWeight.w600),
           ),
         ),
       ),
@@ -892,7 +891,7 @@ class _ActionButton extends StatelessWidget {
         ),
         child: Text(
           label,
-          style: GoogleFonts.inter(
+          style: TextStyle(fontFamily: 'Inter', 
             color: textColor,
             fontWeight: FontWeight.w700,
           ),
@@ -925,7 +924,7 @@ class _ChartSelectionLabel extends StatelessWidget {
       children: [
         Text(
           date,
-          style: GoogleFonts.inter(
+          style: TextStyle(fontFamily: 'Inter', 
             color: isDark ? const Color(0xFF9EA8C0) : const Color(0xFF64748B),
             fontSize: 12,
           ),
@@ -933,7 +932,7 @@ class _ChartSelectionLabel extends StatelessWidget {
         const SizedBox(width: 8),
         Text(
           '\$${_formatNumber(point.price, precision: point.price < 1 ? 6 : 2)}',
-          style: GoogleFonts.inter(
+          style: TextStyle(fontFamily: 'Inter', 
             color: isDark ? Colors.white : const Color(0xFF0F172A),
             fontSize: 13,
             fontWeight: FontWeight.w700,
@@ -973,7 +972,7 @@ class _ChartYAxis extends StatelessWidget {
             label,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: GoogleFonts.inter(color: mutedColor, fontSize: 10),
+            style: TextStyle(fontFamily: 'Inter', color: mutedColor, fontSize: 10),
           ),
       ],
     );
@@ -1100,7 +1099,7 @@ void _showStub(BuildContext context, String text) {
       backgroundColor: isDark ? const Color(0xFF1C1F33) : Colors.white,
       content: Text(
         text,
-        style: GoogleFonts.inter(
+        style: TextStyle(fontFamily: 'Inter', 
           color: isDark ? Colors.white : const Color(0xFF0F172A),
         ),
       ),

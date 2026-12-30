@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_markdown/flutter_markdown.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'package:atx_wallet/services/ai_assistant_service.dart';
@@ -141,7 +140,7 @@ class _AiAgentChatPageState extends State<AiAgentChatPage> {
                       children: [
                         Text(
                           'AI Агент',
-                          style: GoogleFonts.inter(
+                          style: TextStyle(fontFamily: 'Inter', 
                             color: primaryTextColor,
                             fontSize: 17,
                             fontWeight: FontWeight.w700,
@@ -149,7 +148,7 @@ class _AiAgentChatPageState extends State<AiAgentChatPage> {
                         ),
                         Text(
                           aiEnabled ? 'online' : 'disabled',
-                          style: GoogleFonts.inter(
+                          style: TextStyle(fontFamily: 'Inter', 
                             color: aiEnabled
                                 ? const Color(0xFF22C55E)
                                 : secondaryTextColor,
@@ -162,7 +161,7 @@ class _AiAgentChatPageState extends State<AiAgentChatPage> {
                             padding: const EdgeInsets.only(top: 2),
                             child: Text(
                               'Отключён в этой сборке',
-                              style: GoogleFonts.inter(
+                              style: TextStyle(fontFamily: 'Inter', 
                                 color: secondaryTextColor,
                                 fontSize: 12,
                                 fontWeight: FontWeight.w500,
@@ -199,7 +198,7 @@ class _AiAgentChatPageState extends State<AiAgentChatPage> {
                         const SizedBox(height: 6),
                         Text(
                           'Быстрые действия',
-                          style: GoogleFonts.inter(
+                          style: TextStyle(fontFamily: 'Inter', 
                             color: secondaryTextColor,
                             fontSize: 12,
                             fontWeight: FontWeight.w600,
@@ -280,13 +279,13 @@ class _AiAgentChatPageState extends State<AiAgentChatPage> {
                       enabled: !_isSending && aiEnabled,
                       textInputAction: TextInputAction.send,
                       onSubmitted: aiEnabled ? (_) => _sendMessage() : null,
-                      style: GoogleFonts.inter(
+                      style: TextStyle(fontFamily: 'Inter', 
                         color: primaryTextColor,
                         fontSize: 14,
                       ),
                       decoration: InputDecoration(
                         hintText: 'Напишите сообщение...',
-                        hintStyle: GoogleFonts.inter(
+                        hintStyle: TextStyle(fontFamily: 'Inter', 
                           color: secondaryTextColor,
                           fontSize: 14,
                         ),
@@ -387,7 +386,7 @@ class _MessageBubble extends StatelessWidget {
         ? (isDark ? const Color(0x1FFFFFFF) : const Color(0xFFE2E8F0))
         : const Color(0xFF3B82F6);
 
-    final baseTextStyle = GoogleFonts.inter(
+    final baseTextStyle = TextStyle(fontFamily: 'Inter', 
       color: isError
           ? (isDark ? const Color(0xFFFECACA) : const Color(0xFF991B1B))
           : isIncoming
@@ -423,12 +422,11 @@ class _MessageBubble extends StatelessWidget {
                       color: theme.colorScheme.primary,
                       decoration: TextDecoration.underline,
                     ),
-                    code: GoogleFonts.robotoMono(
-                      textStyle: baseTextStyle.copyWith(
-                        backgroundColor: isDark
-                            ? Colors.white.withValues(alpha: 0.10)
-                            : Colors.black.withValues(alpha: 0.06),
-                      ),
+                    code: baseTextStyle.copyWith(
+                      fontFamily: 'monospace',
+                      backgroundColor: isDark
+                          ? Colors.white.withValues(alpha: 0.10)
+                          : Colors.black.withValues(alpha: 0.06),
                     ),
                     codeblockPadding: const EdgeInsets.all(10),
                     codeblockDecoration: BoxDecoration(
@@ -501,7 +499,7 @@ class _QuickActionChip extends StatelessWidget {
         ),
         child: Text(
           text,
-          style: GoogleFonts.inter(
+          style: TextStyle(fontFamily: 'Inter', 
             color: isDark ? const Color(0xFFE5EBFF) : const Color(0xFF2F4BFF),
             fontSize: 12,
             fontWeight: FontWeight.w600,

@@ -2,7 +2,6 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:web3dart/web3dart.dart';
 
 import '../../providers/wallet_provider.dart';
@@ -601,12 +600,12 @@ class _SwapSheetState extends State<SwapSheet> {
             child: _quoteLoading
                 ? Text(
                     'Получаем котировку...',
-                    style: GoogleFonts.inter(color: const Color(0xFF8B96B8)),
+                    style: TextStyle(fontFamily: 'Inter', color: const Color(0xFF8B96B8)),
                   )
                 : _quoteError != null
                 ? Text(
                     'Котировка недоступна: ${_quoteError!}',
-                    style: GoogleFonts.inter(
+                    style: TextStyle(fontFamily: 'Inter', 
                       color: const Color(0xFFFF8F8F),
                       fontSize: 12,
                     ),
@@ -618,7 +617,7 @@ class _SwapSheetState extends State<SwapSheet> {
             alignment: Alignment.centerLeft,
             child: Text(
               'Доступно: ${_formatNumber(available, precision: 6)} ${_fromToken?.symbol ?? ''}',
-              style: GoogleFonts.inter(color: const Color(0xFF8B96B8)),
+              style: TextStyle(fontFamily: 'Inter', color: const Color(0xFF8B96B8)),
             ),
           ),
           const SizedBox(height: 16),
@@ -769,7 +768,7 @@ class _SheetContainer extends StatelessWidget {
                       children: [
                         Text(
                           title,
-                          style: GoogleFonts.inter(
+                          style: TextStyle(fontFamily: 'Inter', 
                             color: titleColor,
                             fontSize: 20,
                             fontWeight: FontWeight.w700,
@@ -779,7 +778,7 @@ class _SheetContainer extends StatelessWidget {
                           const SizedBox(height: 6),
                           Text(
                             subtitle!,
-                            style: GoogleFonts.inter(
+                            style: TextStyle(fontFamily: 'Inter', 
                               color: subtitleColor,
                               fontSize: 13,
                             ),
@@ -839,16 +838,16 @@ class _LabeledField extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(label, style: GoogleFonts.inter(color: labelColor, fontSize: 13)),
+        Text(label, style: TextStyle(fontFamily: 'Inter', color: labelColor, fontSize: 13)),
         const SizedBox(height: 6),
         TextFormField(
           controller: controller,
           keyboardType: keyboardType,
           onChanged: onChanged,
-          style: GoogleFonts.inter(color: textColor),
+          style: TextStyle(fontFamily: 'Inter', color: textColor),
           decoration: InputDecoration(
             hintText: hint,
-            hintStyle: GoogleFonts.inter(color: hintColor),
+            hintStyle: TextStyle(fontFamily: 'Inter', color: hintColor),
             filled: true,
             fillColor: fillColor,
             prefixIcon: Icon(
@@ -893,7 +892,7 @@ class _PrimaryButton extends StatelessWidget {
         onPressed: onPressed,
         child: Text(
           label,
-          style: GoogleFonts.inter(
+          style: TextStyle(fontFamily: 'Inter', 
             fontWeight: FontWeight.w700,
             color: Theme.of(context).colorScheme.onPrimary,
           ),
@@ -937,7 +936,7 @@ class _SwapCard extends StatelessWidget {
         children: [
           Text(
             label,
-            style: GoogleFonts.inter(color: mutedTextColor, fontSize: 12),
+            style: TextStyle(fontFamily: 'Inter', color: mutedTextColor, fontSize: 12),
           ),
           const SizedBox(height: 8),
           Row(
@@ -955,7 +954,7 @@ class _SwapCard extends StatelessWidget {
                   children: [
                     Text(
                       token,
-                      style: GoogleFonts.inter(
+                      style: TextStyle(fontFamily: 'Inter', 
                         color: primaryTextColor,
                         fontWeight: FontWeight.w600,
                       ),
@@ -969,7 +968,7 @@ class _SwapCard extends StatelessWidget {
               Expanded(
                 child: Text(
                   amount,
-                  style: GoogleFonts.inter(
+                  style: TextStyle(fontFamily: 'Inter', 
                     color: primaryTextColor,
                     fontSize: 20,
                     fontWeight: FontWeight.w700,

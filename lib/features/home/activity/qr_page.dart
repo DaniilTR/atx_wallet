@@ -1,7 +1,6 @@
 // features/home/activity/qr_page.dart
 
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 
@@ -98,7 +97,7 @@ class _QrPageState extends State<QrPage> {
           children: [
             Text(
               'QR & Сканер',
-              style: GoogleFonts.inter(
+              style: TextStyle(fontFamily: 'Inter', 
                 color: primaryTextColor,
                 fontSize: 20,
                 fontWeight: FontWeight.w700,
@@ -107,7 +106,7 @@ class _QrPageState extends State<QrPage> {
             const SizedBox(height: 6),
             Text(
               'Покажите свой адрес или отсканируйте чужой',
-              style: GoogleFonts.inter(color: mutedTextColor, fontSize: 13),
+              style: TextStyle(fontFamily: 'Inter', color: mutedTextColor, fontSize: 13),
             ),
           ],
         ),
@@ -164,7 +163,7 @@ class _QrPageState extends State<QrPage> {
                       children: [
                         Text(
                           'Наведите камеру на QR-код.',
-                          style: GoogleFonts.inter(color: infoTextColor),
+                          style: TextStyle(fontFamily: 'Inter', color: infoTextColor),
                           textAlign: TextAlign.center,
                         ),
                         const SizedBox(height: 8),
@@ -173,7 +172,7 @@ class _QrPageState extends State<QrPage> {
                           duration: const Duration(milliseconds: 200),
                           child: Text(
                             'Это не правильный QR',
-                            style: GoogleFonts.inter(
+                            style: TextStyle(fontFamily: 'Inter', 
                               color: const Color(0xFFFF8F8F),
                               fontWeight: FontWeight.w600,
                             ),
@@ -185,13 +184,13 @@ class _QrPageState extends State<QrPage> {
                       children: [
                         Text(
                           'Сканируйте, чтобы поделиться адресом',
-                          style: GoogleFonts.inter(color: infoTextColor),
+                          style: TextStyle(fontFamily: 'Inter', color: infoTextColor),
                           textAlign: TextAlign.center,
                         ),
                         const SizedBox(height: 6),
                         SelectableText(
                           fallback,
-                          style: GoogleFonts.inter(
+                          style: TextStyle(fontFamily: 'Inter', 
                             color: primaryTextColor,
                             fontWeight: FontWeight.w600,
                           ),
@@ -250,7 +249,7 @@ class _QrModeButton extends StatelessWidget {
         icon: Icon(icon, color: color),
         label: Text(
           label,
-          style: GoogleFonts.inter(color: color, fontWeight: FontWeight.w600),
+          style: TextStyle(fontFamily: 'Inter', color: color, fontWeight: FontWeight.w600),
         ),
       ),
     );

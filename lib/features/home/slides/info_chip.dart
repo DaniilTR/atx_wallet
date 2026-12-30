@@ -17,7 +17,7 @@ class _InfoChip extends StatelessWidget {
       ),
       child: Text(
         text,
-        style: GoogleFonts.inter(color: const Color(0xFF8FA1D9)),
+        style: TextStyle(fontFamily: 'Inter', color: const Color(0xFF8FA1D9)),
       ),
     );
   }

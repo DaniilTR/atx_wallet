@@ -10,6 +10,10 @@ class MarketScreen extends StatefulWidget {
 class _MarketScreenState extends State<MarketScreen> {
   int _tab = 1;
 
+  // Будущее создаётся один раз: прежний вариант внутри FutureBuilder
+  // пересоздавал его при каждой перерисовке и дёргал сеть заново.
+  late final Future<List<Coin>> _coinsFuture = CoinService.fetchTopCoins();
+
   Future<void> _openHistoryPage() async {
     await Navigator.of(context).pushNamed('/history');
   }
@@ -55,40 +59,50 @@ class _MarketScreenState extends State<MarketScreen> {
         children: [
           AnimatedNeonBackground(isDark: isDark),
           if (isDark) ...[
+            // RepaintBoundary: каждое свечение — отдельный слой,
+            // прокрутка списка не перерисовывает их растеризацию
             const Positioned(
               top: -40,
               right: -10,
-              child: _GlowCircle(
-                diameter: 240,
-                color: Color.fromARGB(255, 125, 71, 250),
-                opacity: 0.8,
+              child: RepaintBoundary(
+                child: _GlowCircle(
+                  diameter: 240,
+                  color: Color.fromARGB(255, 125, 71, 250),
+                  opacity: 0.8,
+                ),
               ),
             ),
             const Positioned(
               top: 250,
               left: -70,
-              child: _GlowCircle(
-                diameter: 200,
-                color: Color(0xFF60A5FA),
-                opacity: 0.7,
+              child: RepaintBoundary(
+                child: _GlowCircle(
+                  diameter: 200,
+                  color: Color(0xFF60A5FA),
+                  opacity: 0.7,
+                ),
               ),
             ),
             const Positioned(
               bottom: -20,
               left: -40,
-              child: _GlowCircle(
-                diameter: 210,
-                color: Color(0xFF7C3AED),
-                opacity: 0.8,
+              child: RepaintBoundary(
+                child: _GlowCircle(
+                  diameter: 210,
+                  color: Color(0xFF7C3AED),
+                  opacity: 0.8,
+                ),
               ),
             ),
             const Positioned(
               bottom: -20,
               right: -40,
-              child: _GlowCircle(
-                diameter: 220,
-                color: Color(0xFF34D399),
-                opacity: 0.8,
+              child: RepaintBoundary(
+                child: _GlowCircle(
+                  diameter: 220,
+                  color: Color(0xFF34D399),
+                  opacity: 0.8,
+                ),
               ),
             ),
           ],
@@ -125,7 +139,7 @@ class _MarketScreenState extends State<MarketScreen> {
                     children: [
                       Text(
                         'Список котировок',
-                        style: GoogleFonts.inter(
+                        style: TextStyle(fontFamily: 'Inter', 
                           color: primaryTextColor,
                           fontSize: 20,
                           fontWeight: FontWeight.w700,
@@ -133,7 +147,7 @@ class _MarketScreenState extends State<MarketScreen> {
                       ),
                       const SizedBox(height: 12),
                       FutureBuilder<List<Coin>>(
-                        future: CoinService.fetchTopCoins(),
+                        future: _coinsFuture,
                         builder: (context, snap) {
                           if (snap.connectionState == ConnectionState.waiting) {
                             return const Padding(
@@ -147,7 +161,7 @@ class _MarketScreenState extends State<MarketScreen> {
                               child: Center(
                                 child: Text(
                                   'Ошибка загрузки курсов. Проверьте интернет и попробуйте позже.',
-                                  style: GoogleFonts.inter(
+                                  style: TextStyle(fontFamily: 'Inter', 
                                     color: primaryTextColor,
                                   ),
                                   textAlign: TextAlign.center,
@@ -156,12 +170,15 @@ class _MarketScreenState extends State<MarketScreen> {
                             );
                           }
                           final coins = snap.data ?? <Coin>[];
-                          return Column(
-                            children: [
-                              for (var i = 0; i < coins.length; i++) ...[
+                          // builder вместо eager-цикла: строятся только
+                          // видимые строки списка
+                          return ListView.builder(
+                            shrinkWrap: true,
+                            physics: const NeverScrollableScrollPhysics(),
+                            padding: EdgeInsets.zero,
+                            itemCount: coins.length,
+                            itemBuilder: (context, i) =>
                                 _MarketRow(coin: coins[i]),
-                              ],
-                            ],
                           );
                         },
                       ),
@@ -221,7 +238,7 @@ class _MarketRow extends StatelessWidget {
               backgroundColor: avatarBg,
               child: Text(
                 coin.symbol.substring(0, 1),
-                style: GoogleFonts.inter(
+                style: TextStyle(fontFamily: 'Inter', 
                   color: primaryTextColor,
                   fontWeight: FontWeight.w700,
                 ),
@@ -234,7 +251,7 @@ class _MarketRow extends StatelessWidget {
                 children: [
                   Text(
                     coin.symbol,
-                    style: GoogleFonts.inter(
+                    style: TextStyle(fontFamily: 'Inter', 
                       color: primaryTextColor,
                       fontSize: 16,
                       fontWeight: FontWeight.w600,
@@ -262,7 +279,7 @@ class _MarketRow extends StatelessWidget {
               children: [
                 Text(
                   coin.formattedPrice,
-                  style: GoogleFonts.inter(
+                  style: TextStyle(fontFamily: 'Inter', 
                     color: primaryTextColor,
                     fontSize: 15,
                     fontWeight: FontWeight.w600,
@@ -271,7 +288,7 @@ class _MarketRow extends StatelessWidget {
                 const SizedBox(height: 4),
                 Text(
                   coin.formattedChange,
-                  style: GoogleFonts.inter(
+                  style: TextStyle(fontFamily: 'Inter', 
                     color: isNegative
                         ? const Color(0xFFFF6B6B)
                         : const Color(0xFF40C977),

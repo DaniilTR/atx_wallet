@@ -122,7 +122,7 @@ class _SendFlowPageState extends State<_SendFlowPage> {
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(e.toString(), style: GoogleFonts.inter())),
+        SnackBar(content: Text(e.toString(), style: TextStyle(fontFamily: 'Inter'))),
       );
     } finally {
       if (mounted) setState(() => _loadingPreflight = false);
@@ -149,13 +149,13 @@ class _SendFlowPageState extends State<_SendFlowPage> {
           ? 'Транзакция подписана (raw, не отправлена): ${_shortTx(tx)}'
           : 'Транзакция отправлена: ${_shortTx(tx)}';
       messenger.showSnackBar(
-        SnackBar(content: Text(label, style: GoogleFonts.inter())),
+        SnackBar(content: Text(label, style: TextStyle(fontFamily: 'Inter'))),
       );
       Navigator.of(context).pop();
     } catch (e) {
       if (!mounted) return;
       messenger.showSnackBar(
-        SnackBar(content: Text(e.toString(), style: GoogleFonts.inter())),
+        SnackBar(content: Text(e.toString(), style: TextStyle(fontFamily: 'Inter'))),
       );
     } finally {
       if (mounted) setState(() => _sending = false);
@@ -231,7 +231,7 @@ class _SendFlowPageState extends State<_SendFlowPage> {
                       child: Text(
                         preflight.feeWarningText ??
                             'У вас на счету недостаточно ETH для оплаты комиссии сети.',
-                        style: GoogleFonts.inter(
+                        style: TextStyle(fontFamily: 'Inter', 
                           color: primaryTextColor,
                           fontSize: 13,
                         ),
@@ -270,7 +270,7 @@ class _SendFlowPageState extends State<_SendFlowPage> {
                       child: Text(
                         'Комиссия сети (gas) — это плата майнерам/валидаторам за выполнение транзакции в сети Ethereum.\n\n'
                         'Комиссия оплачивается в ETH и зависит от загруженности сети и сложности операции.',
-                        style: GoogleFonts.inter(
+                        style: TextStyle(fontFamily: 'Inter', 
                           color: primaryTextColor,
                           fontSize: 13,
                         ),
@@ -313,7 +313,7 @@ class _SendFlowPageState extends State<_SendFlowPage> {
         ),
         title: Text(
           _step == 0 ? 'Отправить' : 'Проверить',
-          style: GoogleFonts.inter(
+          style: TextStyle(fontFamily: 'Inter', 
             fontWeight: FontWeight.w700,
             color: primaryTextColor,
           ),
@@ -389,7 +389,7 @@ class _SendFlowPageState extends State<_SendFlowPage> {
                 child: Center(
                   child: Text(
                     token.symbol,
-                    style: GoogleFonts.inter(
+                    style: TextStyle(fontFamily: 'Inter', 
                       color: primaryTextColor,
                       fontWeight: FontWeight.w800,
                     ),
@@ -399,7 +399,7 @@ class _SendFlowPageState extends State<_SendFlowPage> {
               const SizedBox(height: 10),
               Text(
                 token.symbol,
-                style: GoogleFonts.inter(
+                style: TextStyle(fontFamily: 'Inter', 
                   color: primaryTextColor,
                   fontSize: 16,
                   fontWeight: FontWeight.w700,
@@ -410,7 +410,7 @@ class _SendFlowPageState extends State<_SendFlowPage> {
                 alignment: Alignment.centerLeft,
                 child: Text(
                   'Место назначения',
-                  style: GoogleFonts.inter(color: mutedTextColor, fontSize: 13),
+                  style: TextStyle(fontFamily: 'Inter', color: mutedTextColor, fontSize: 13),
                 ),
               ),
               const SizedBox(height: 8),
@@ -418,12 +418,12 @@ class _SendFlowPageState extends State<_SendFlowPage> {
                 controller: _toCtrl,
                 validator: _validateAddress,
                 textInputAction: TextInputAction.next,
-                style: GoogleFonts.inter(color: primaryTextColor),
+                style: TextStyle(fontFamily: 'Inter', color: primaryTextColor),
                 decoration: InputDecoration(
                   hintText: token.isBitcoin
                       ? '1…'
                       : 'Введите или вставьте адрес',
-                  hintStyle: GoogleFonts.inter(color: hintColor),
+                  hintStyle: TextStyle(fontFamily: 'Inter', color: hintColor),
                   filled: true,
                   fillColor: fieldFill,
                   border: OutlineInputBorder(
@@ -447,7 +447,7 @@ class _SendFlowPageState extends State<_SendFlowPage> {
                 alignment: Alignment.centerLeft,
                 child: Text(
                   'Сумма',
-                  style: GoogleFonts.inter(color: mutedTextColor, fontSize: 13),
+                  style: TextStyle(fontFamily: 'Inter', color: mutedTextColor, fontSize: 13),
                 ),
               ),
               const SizedBox(height: 8),
@@ -457,10 +457,10 @@ class _SendFlowPageState extends State<_SendFlowPage> {
                 keyboardType: const TextInputType.numberWithOptions(
                   decimal: true,
                 ),
-                style: GoogleFonts.inter(color: primaryTextColor),
+                style: TextStyle(fontFamily: 'Inter', color: primaryTextColor),
                 decoration: InputDecoration(
                   hintText: '0',
-                  hintStyle: GoogleFonts.inter(color: hintColor),
+                  hintStyle: TextStyle(fontFamily: 'Inter', color: hintColor),
                   filled: true,
                   fillColor: fieldFill,
                   border: OutlineInputBorder(
@@ -482,7 +482,7 @@ class _SendFlowPageState extends State<_SendFlowPage> {
                               value: t,
                               child: Text(
                                 t.symbol,
-                                style: GoogleFonts.inter(
+                                style: TextStyle(fontFamily: 'Inter', 
                                   color: primaryTextColor,
                                 ),
                               ),
@@ -505,7 +505,7 @@ class _SendFlowPageState extends State<_SendFlowPage> {
                   Expanded(
                     child: Text(
                       amountLabel,
-                      style: GoogleFonts.inter(
+                      style: TextStyle(fontFamily: 'Inter', 
                         color: mutedTextColor,
                         fontSize: 12,
                       ),
@@ -519,7 +519,7 @@ class _SendFlowPageState extends State<_SendFlowPage> {
                     },
                     child: Text(
                       'Максимум',
-                      style: GoogleFonts.inter(
+                      style: TextStyle(fontFamily: 'Inter', 
                         color: Theme.of(context).colorScheme.primary,
                         fontSize: 12,
                       ),
@@ -543,7 +543,7 @@ class _SendFlowPageState extends State<_SendFlowPage> {
                   ),
                   child: Text(
                     'Продолжить',
-                    style: GoogleFonts.inter(fontWeight: FontWeight.w700),
+                    style: TextStyle(fontFamily: 'Inter', fontWeight: FontWeight.w700),
                   ),
                 ),
               ),
@@ -602,7 +602,7 @@ class _SendFlowPageState extends State<_SendFlowPage> {
               alignment: Alignment.center,
               child: Text(
                 token.symbol,
-                style: GoogleFonts.inter(
+                style: TextStyle(fontFamily: 'Inter', 
                   color: primaryTextColor,
                   fontWeight: FontWeight.w800,
                 ),
@@ -611,7 +611,7 @@ class _SendFlowPageState extends State<_SendFlowPage> {
             const SizedBox(height: 12),
             Text(
               amountLabel,
-              style: GoogleFonts.inter(
+              style: TextStyle(fontFamily: 'Inter', 
                 color: primaryTextColor,
                 fontSize: 22,
                 fontWeight: FontWeight.w800,
@@ -620,7 +620,7 @@ class _SendFlowPageState extends State<_SendFlowPage> {
             const SizedBox(height: 4),
             Text(
               preflight.amountUsdLabel ?? '—',
-              style: GoogleFonts.inter(color: mutedTextColor, fontSize: 13),
+              style: TextStyle(fontFamily: 'Inter', color: mutedTextColor, fontSize: 13),
             ),
             const SizedBox(height: 16),
             GlassCard(
@@ -635,7 +635,7 @@ class _SendFlowPageState extends State<_SendFlowPage> {
                         children: [
                           Text(
                             'Из',
-                            style: GoogleFonts.inter(
+                            style: TextStyle(fontFamily: 'Inter', 
                               color: mutedTextColor,
                               fontSize: 12,
                             ),
@@ -643,7 +643,7 @@ class _SendFlowPageState extends State<_SendFlowPage> {
                           const SizedBox(height: 6),
                           Text(
                             fromName,
-                            style: GoogleFonts.inter(
+                            style: TextStyle(fontFamily: 'Inter', 
                               color: primaryTextColor,
                               fontWeight: FontWeight.w700,
                             ),
@@ -651,7 +651,7 @@ class _SendFlowPageState extends State<_SendFlowPage> {
                           const SizedBox(height: 4),
                           Text(
                             _shortAddress(fromAddr),
-                            style: GoogleFonts.inter(
+                            style: TextStyle(fontFamily: 'Inter', 
                               color: mutedTextColor,
                               fontSize: 12,
                             ),
@@ -666,7 +666,7 @@ class _SendFlowPageState extends State<_SendFlowPage> {
                         children: [
                           Text(
                             'Место назначения',
-                            style: GoogleFonts.inter(
+                            style: TextStyle(fontFamily: 'Inter', 
                               color: mutedTextColor,
                               fontSize: 12,
                             ),
@@ -674,7 +674,7 @@ class _SendFlowPageState extends State<_SendFlowPage> {
                           const SizedBox(height: 6),
                           Text(
                             'Получатель',
-                            style: GoogleFonts.inter(
+                            style: TextStyle(fontFamily: 'Inter', 
                               color: primaryTextColor,
                               fontWeight: FontWeight.w700,
                             ),
@@ -682,7 +682,7 @@ class _SendFlowPageState extends State<_SendFlowPage> {
                           const SizedBox(height: 4),
                           Text(
                             _shortAddress(preflight.recipient),
-                            style: GoogleFonts.inter(
+                            style: TextStyle(fontFamily: 'Inter', 
                               color: mutedTextColor,
                               fontSize: 12,
                             ),
@@ -706,7 +706,7 @@ class _SendFlowPageState extends State<_SendFlowPage> {
                         children: [
                           Text(
                             'Сеть',
-                            style: GoogleFonts.inter(
+                            style: TextStyle(fontFamily: 'Inter', 
                               color: mutedTextColor,
                               fontSize: 12,
                             ),
@@ -722,7 +722,7 @@ class _SendFlowPageState extends State<_SendFlowPage> {
                     ),
                     Text(
                       preflight.networkLabel,
-                      style: GoogleFonts.inter(
+                      style: TextStyle(fontFamily: 'Inter', 
                         color: primaryTextColor,
                         fontWeight: FontWeight.w700,
                       ),
@@ -747,7 +747,7 @@ class _SendFlowPageState extends State<_SendFlowPage> {
                               children: [
                                 Text(
                                   'Комиссия сети',
-                                  style: GoogleFonts.inter(
+                                  style: TextStyle(fontFamily: 'Inter', 
                                     color: feeColor,
                                     fontSize: 13,
                                     fontWeight: FontWeight.w700,
@@ -772,7 +772,7 @@ class _SendFlowPageState extends State<_SendFlowPage> {
                           ),
                           Text(
                             feeLabel,
-                            style: GoogleFonts.inter(
+                            style: TextStyle(fontFamily: 'Inter', 
                               color: feeColor,
                               fontWeight: FontWeight.w800,
                             ),
@@ -785,7 +785,7 @@ class _SendFlowPageState extends State<_SendFlowPage> {
                       children: [
                         Text(
                           'Скорость',
-                          style: GoogleFonts.inter(
+                          style: TextStyle(fontFamily: 'Inter', 
                             color: mutedTextColor,
                             fontSize: 12,
                           ),
@@ -793,7 +793,7 @@ class _SendFlowPageState extends State<_SendFlowPage> {
                         const Spacer(),
                         Text(
                           speedLabel,
-                          style: GoogleFonts.inter(
+                          style: TextStyle(fontFamily: 'Inter', 
                             color: primaryTextColor,
                             fontSize: 12,
                             fontWeight: FontWeight.w700,
@@ -806,7 +806,7 @@ class _SendFlowPageState extends State<_SendFlowPage> {
                       children: [
                         Text(
                           'Получатель получит',
-                          style: GoogleFonts.inter(
+                          style: TextStyle(fontFamily: 'Inter', 
                             color: mutedTextColor,
                             fontSize: 12,
                           ),
@@ -814,7 +814,7 @@ class _SendFlowPageState extends State<_SendFlowPage> {
                         const Spacer(),
                         Text(
                           receiveLabel,
-                          style: GoogleFonts.inter(
+                          style: TextStyle(fontFamily: 'Inter', 
                             color: primaryTextColor,
                             fontSize: 12,
                             fontWeight: FontWeight.w700,
@@ -845,7 +845,7 @@ class _SendFlowPageState extends State<_SendFlowPage> {
                       ),
                       child: Text(
                         'Отмена',
-                        style: GoogleFonts.inter(fontWeight: FontWeight.w700),
+                        style: TextStyle(fontFamily: 'Inter', fontWeight: FontWeight.w700),
                       ),
                     ),
                   ),
@@ -878,7 +878,7 @@ class _SendFlowPageState extends State<_SendFlowPage> {
                         preflight.canSend
                             ? 'Подтвердить'
                             : 'Просмотр оповещения',
-                        style: GoogleFonts.inter(fontWeight: FontWeight.w700),
+                        style: TextStyle(fontFamily: 'Inter', fontWeight: FontWeight.w700),
                       ),
                     ),
                   ),

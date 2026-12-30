@@ -72,13 +72,13 @@ class _ReceiveSheet extends StatelessWidget {
             alignment: Alignment.centerLeft,
             child: Text(
               'Ethereum (ETH / USDT)',
-              style: GoogleFonts.inter(color: mutedTextColor, fontSize: 13),
+              style: TextStyle(fontFamily: 'Inter', color: mutedTextColor, fontSize: 13),
             ),
           ),
           const SizedBox(height: 8),
           SelectableText(
             evmFallback,
-            style: GoogleFonts.inter(
+            style: TextStyle(fontFamily: 'Inter', 
               color: primaryTextColor,
               fontWeight: FontWeight.w600,
             ),
@@ -91,7 +91,7 @@ class _ReceiveSheet extends StatelessWidget {
               Clipboard.setData(ClipboardData(text: evmFallback));
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(
-                  content: Text('Адрес скопирован', style: GoogleFonts.inter()),
+                  content: Text('Адрес скопирован', style: TextStyle(fontFamily: 'Inter')),
                 ),
               );
             },
@@ -101,13 +101,13 @@ class _ReceiveSheet extends StatelessWidget {
             alignment: Alignment.centerLeft,
             child: Text(
               'Bitcoin (BTC)',
-              style: GoogleFonts.inter(color: mutedTextColor, fontSize: 13),
+              style: TextStyle(fontFamily: 'Inter', color: mutedTextColor, fontSize: 13),
             ),
           ),
           const SizedBox(height: 8),
           SelectableText(
             btcFallback,
-            style: GoogleFonts.inter(
+            style: TextStyle(fontFamily: 'Inter', 
               color: primaryTextColor,
               fontWeight: FontWeight.w600,
             ),
@@ -124,7 +124,7 @@ class _ReceiveSheet extends StatelessWidget {
                       SnackBar(
                         content: Text(
                           'Адрес скопирован',
-                          style: GoogleFonts.inter(),
+                          style: TextStyle(fontFamily: 'Inter'),
                         ),
                       ),
                     );

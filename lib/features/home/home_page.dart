@@ -4,7 +4,6 @@ import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -191,40 +190,50 @@ class _HomePageState extends State<HomePage> {
         children: [
           AnimatedNeonBackground(isDark: isDark),
           if (isDark) ...[
+            // RepaintBoundary: каждое свечение — отдельный слой,
+            // прокрутка списка не перерисовывает их растеризацию
             const Positioned(
               top: -40,
               right: -10,
-              child: _GlowCircle(
-                diameter: 240,
-                color: Color.fromARGB(255, 125, 71, 250),
-                opacity: 0.8,
+              child: RepaintBoundary(
+                child: _GlowCircle(
+                  diameter: 240,
+                  color: Color.fromARGB(255, 125, 71, 250),
+                  opacity: 0.8,
+                ),
               ),
             ),
             const Positioned(
               top: 250,
               left: -70,
-              child: _GlowCircle(
-                diameter: 200,
-                color: Color(0xFF60A5FA),
-                opacity: 0.7,
+              child: RepaintBoundary(
+                child: _GlowCircle(
+                  diameter: 200,
+                  color: Color(0xFF60A5FA),
+                  opacity: 0.7,
+                ),
               ),
             ),
             const Positioned(
               bottom: -20,
               left: -40,
-              child: _GlowCircle(
-                diameter: 210,
-                color: Color(0xFF7C3AED),
-                opacity: 0.8,
+              child: RepaintBoundary(
+                child: _GlowCircle(
+                  diameter: 210,
+                  color: Color(0xFF7C3AED),
+                  opacity: 0.8,
+                ),
               ),
             ),
             const Positioned(
               bottom: -20,
               right: -40,
-              child: _GlowCircle(
-                diameter: 220,
-                color: Color(0xFF34D399),
-                opacity: 0.8,
+              child: RepaintBoundary(
+                child: _GlowCircle(
+                  diameter: 220,
+                  color: Color(0xFF34D399),
+                  opacity: 0.8,
+                ),
               ),
             ),
           ],
@@ -271,7 +280,7 @@ class _HomePageState extends State<HomePage> {
                                     : const Color(0xFF0F172A),
                                 content: Text(
                                   'Address is not ready yet',
-                                  style: GoogleFonts.inter(
+                                  style: TextStyle(fontFamily: 'Inter', 
                                     color: isDark ? Colors.black : Colors.white,
                                   ),
                                 ),
@@ -288,7 +297,7 @@ class _HomePageState extends State<HomePage> {
                                   : Colors.white,
                               content: Text(
                                 'Address copied',
-                                style: GoogleFonts.inter(
+                                style: TextStyle(fontFamily: 'Inter', 
                                   color: isDark
                                       ? Colors.white
                                       : const Color(0xFF0F172A),
@@ -312,7 +321,7 @@ class _HomePageState extends State<HomePage> {
                         children: [
                           Text(
                             'Мой кошелек',
-                            style: GoogleFonts.inter(
+                            style: TextStyle(fontFamily: 'Inter', 
                               color: primaryTextColor,
                               fontSize: 20,
                               fontWeight: FontWeight.w700,
@@ -357,7 +366,7 @@ class _HomePageState extends State<HomePage> {
                         const SizedBox(height: 12),
                         Text(
                           'Не удалось обновить баланс: ${balances.error}',
-                          style: GoogleFonts.inter(
+                          style: TextStyle(fontFamily: 'Inter', 
                             color: const Color(0xFFFF8F8F),
                             fontSize: 12,
                           ),
@@ -470,7 +479,7 @@ class _BalanceCard extends StatelessWidget {
                     children: [
                       Text(
                         'Общий баланс',
-                        style: GoogleFonts.inter(
+                        style: TextStyle(fontFamily: 'Inter', 
                           color: isDark
                               ? const Color(0xFFE8EEFF)
                               : const Color(0xFF0F172A),
@@ -501,7 +510,7 @@ class _BalanceCard extends StatelessWidget {
                             ? '\$${_formatNumber(totalUsd, precision: 2)}'
                                   ' USD '
                             : '—',
-                        style: GoogleFonts.inter(
+                        style: TextStyle(fontFamily: 'Inter', 
                           color: primaryTextColor,
                           fontSize: 26,
                           fontWeight: FontWeight.w800,
@@ -536,7 +545,7 @@ class _BalanceCard extends StatelessWidget {
                           children: [
                             Text(
                               'Твой адрес',
-                              style: GoogleFonts.inter(
+                              style: TextStyle(fontFamily: 'Inter', 
                                 fontSize: 14,
                                 fontWeight: FontWeight.w700,
                                 color: addressLabelColor,
@@ -545,7 +554,7 @@ class _BalanceCard extends StatelessWidget {
                             const SizedBox(height: 4),
                             Text(
                               displayAddress ?? '—',
-                              style: GoogleFonts.inter(
+                              style: TextStyle(fontFamily: 'Inter', 
                                 fontSize: 13,
                                 color: addressValueColor,
                                 letterSpacing: .2,
@@ -690,7 +699,7 @@ class _ActionButton extends StatelessWidget {
           const SizedBox(height: 10),
           Text(
             label,
-            style: GoogleFonts.inter(
+            style: TextStyle(fontFamily: 'Inter', 
               fontSize: 13,
               fontWeight: FontWeight.w500,
               letterSpacing: .1,
@@ -810,7 +819,7 @@ class _AssetTile extends StatelessWidget {
                   children: [
                     Text(
                       balance.token.name,
-                      style: GoogleFonts.inter(
+                      style: TextStyle(fontFamily: 'Inter', 
                         color: primaryTextColor,
                         fontWeight: FontWeight.w700,
                       ),
@@ -818,7 +827,7 @@ class _AssetTile extends StatelessWidget {
                     const SizedBox(height: 6),
                     Text(
                       amountLabel,
-                      style: GoogleFonts.inter(
+                      style: TextStyle(fontFamily: 'Inter', 
                         color: secondaryTextColor,
                         fontSize: 13,
                       ),
@@ -833,7 +842,7 @@ class _AssetTile extends StatelessWidget {
                 children: [
                   Text(
                     valueLabel,
-                    style: GoogleFonts.inter(
+                    style: TextStyle(fontFamily: 'Inter', 
                       color: primaryTextColor,
                       fontWeight: FontWeight.w700,
                       fontSize: 16,
@@ -842,7 +851,7 @@ class _AssetTile extends StatelessWidget {
                   const SizedBox(height: 4),
                   Text(
                     secondaryLabel,
-                    style: GoogleFonts.inter(
+                    style: TextStyle(fontFamily: 'Inter', 
                       color: tertiaryTextColor,
                       fontSize: 12,
                     ),
@@ -920,7 +929,7 @@ class HomeTopBar extends StatelessWidget {
                   children: [
                     Text(
                       username,
-                      style: GoogleFonts.inter(
+                      style: TextStyle(fontFamily: 'Inter', 
                         color: primaryTextColor,
                         fontWeight: FontWeight.w700,
                         fontSize: 18,
@@ -1017,7 +1026,7 @@ class _GrowthPill extends StatelessWidget {
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               softWrap: false,
-              style: GoogleFonts.inter(
+              style: TextStyle(fontFamily: 'Inter', 
                 fontWeight: FontWeight.w700,
                 color: textColor,
               ),

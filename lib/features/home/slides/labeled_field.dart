@@ -37,17 +37,17 @@ class _LabeledField extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(label, style: GoogleFonts.inter(color: labelColor, fontSize: 13)),
+        Text(label, style: TextStyle(fontFamily: 'Inter', color: labelColor, fontSize: 13)),
         const SizedBox(height: 6),
         TextFormField(
           controller: controller,
           keyboardType: keyboardType,
           validator: validator,
           textInputAction: textInputAction,
-          style: GoogleFonts.inter(color: textColor),
+          style: TextStyle(fontFamily: 'Inter', color: textColor),
           decoration: InputDecoration(
             hintText: hint,
-            hintStyle: GoogleFonts.inter(color: hintColor),
+            hintStyle: TextStyle(fontFamily: 'Inter', color: hintColor),
             filled: true,
             fillColor: fillColor,
             prefixIcon: Icon(

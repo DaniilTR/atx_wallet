@@ -849,7 +849,8 @@ class WalletProvider extends ChangeNotifier implements WalletAddressService {
 
   String _newWalletId() {
     final now = DateTime.now().microsecondsSinceEpoch;
-    final salt = math.Random().nextInt(1 << 30);
+    // Random.secure() — криптографически стойкий генератор (не math.Random).
+    final salt = math.Random.secure().nextInt(1 << 30);
     return 'w${now.toRadixString(16)}${salt.toRadixString(16)}';
   }
 
@@ -1127,6 +1128,10 @@ class WalletProvider extends ChangeNotifier implements WalletAddressService {
       }
 
       await _detectIncomingTransfers(previousAssets, assetBalances);
+
+      // Тихое автообновление (раз в 45с) не должно дёргать notifyListeners,
+      // если данные не изменились — это вызывало лишние перерисовки всего UI.
+      final changed = !_assetBalancesEqual(previousAssets, assetBalances);
       _balances = _balances.copyWith(
         assets: assetBalances,
         isLoading: false,
@@ -1134,6 +1139,10 @@ class WalletProvider extends ChangeNotifier implements WalletAddressService {
         updatedAt: DateTime.now(),
       );
       _hasBalanceSnapshot = true;
+      if (!silent || changed) {
+        notifyListeners();
+        return;
+      }
     } catch (e, st) {
       debugPrint('Failed to refresh balances: $e\n$st');
       _balances = _balances.copyWith(
@@ -1143,6 +1152,22 @@ class WalletProvider extends ChangeNotifier implements WalletAddressService {
       );
     }
     notifyListeners();
+  }
+
+  /// Сравнение списком балансов по значимым для UI полям —
+  /// используется, чтобы не уведомлять UI при совпадении данных.
+  static bool _assetBalancesEqual(List<AssetBalance> a, List<AssetBalance> b) {
+    if (a.length != b.length) return false;
+    for (var i = 0; i < a.length; i++) {
+      final x = a[i];
+      final y = b[i];
+      if (x.raw != y.raw ||
+          x.decimals != y.decimals ||
+          x.priceUsd != y.priceUsd) {
+        return false;
+      }
+    }
+    return true;
   }
 
   // Логика отправки и подготовки к отправке (preflight).

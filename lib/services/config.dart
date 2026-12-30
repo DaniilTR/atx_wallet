@@ -85,7 +85,8 @@ const String kAiAssistantEndpoint = String.fromEnvironment(
 /// `--dart-define AI_ASSISTANT_BEARER_TOKEN=...`
 const String kAiAssistantBearerToken = String.fromEnvironment(
   'AI_ASSISTANT_BEARER_TOKEN',
-  defaultValue: 'qweasdrtyfghd123dass234asdqwe435vxcwerfbvxsgdf687',
+  // Безопасно: пустой по умолчанию. Токен передаётся только через --dart-define.
+  defaultValue: '',
 );
 
 /// URL на публичную Политику конфиденциальности.
@@ -123,6 +124,10 @@ const String kTermsOfUseUrl = String.fromEnvironment(
 ///   Поэтому базовый URL должен быть без `/api/node`, например: `https://atxwallet.duckdns.org`.
 const String kCoinGeckoBaseUrl = String.fromEnvironment(
   'COINGECKO_BASE_URL',
-  // Безопасный дефолт: прямой вызов official CoinGecko API по HTTPS.
-  defaultValue: 'https://atxwallet.duckdns.org/api/node',
+  // ВРЕМЕННО: свой API-посредник atxwallet.duckdns.org отключён из-за сбоев.
+  // Пока чиним посредника — ходим напрямую в CoinGecko (с кэшем/троттлингом
+  // в AssetPriceService и CoinService, чтобы не ловить rate-limit).
+  // Вернём обратно после починки:
+  // defaultValue: 'https://atxwallet.duckdns.org',
+  defaultValue: 'https://api.coingecko.com',
 );

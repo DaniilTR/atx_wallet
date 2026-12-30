@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 import 'package:atx_wallet/features/auth/widgets/animated_neon_background.dart';
 import 'package:atx_wallet/features/auth/widgets/glass_card.dart';
@@ -72,7 +71,7 @@ class _HistoryPageState extends State<HistoryPage> {
             const SizedBox(height: 14),
             Text(
               'Еще нет операций',
-              style: GoogleFonts.inter(
+              style: TextStyle(fontFamily: 'Inter', 
                 color: primaryTextColor,
                 fontWeight: FontWeight.w600,
               ),
@@ -81,7 +80,7 @@ class _HistoryPageState extends State<HistoryPage> {
             Text(
               'Мы автоматически сохраняем отправки и поступления, даже оффлайн.',
               textAlign: TextAlign.center,
-              style: GoogleFonts.inter(
+              style: TextStyle(fontFamily: 'Inter', 
                 color: isDark ? const Color(0xFF7C86B2) : mutedTextColor,
                 fontSize: 12,
               ),
@@ -127,14 +126,14 @@ class _HistoryPageState extends State<HistoryPage> {
                 isIncoming
                     ? 'Получение ${entry.tokenSymbol}'
                     : 'Отправка ${entry.tokenSymbol}',
-                style: GoogleFonts.inter(
+                style: TextStyle(fontFamily: 'Inter', 
                   color: primaryTextColor,
                   fontWeight: FontWeight.w600,
                 ),
               ),
               subtitle: Text(
                 _formatHistorySubtitle(entry.timestamp, note),
-                style: GoogleFonts.inter(
+                style: TextStyle(fontFamily: 'Inter', 
                   color: isDark ? const Color(0xFF7C86B2) : mutedTextColor,
                   fontSize: 12,
                 ),
@@ -145,7 +144,7 @@ class _HistoryPageState extends State<HistoryPage> {
                 children: [
                   Text(
                     '$amountSign${_formatNumber(entry.amount, precision: 6)} ${entry.tokenSymbol}',
-                    style: GoogleFonts.inter(
+                    style: TextStyle(fontFamily: 'Inter', 
                       color: amountColor,
                       fontWeight: FontWeight.w600,
                     ),
@@ -234,7 +233,7 @@ class _HistoryPageState extends State<HistoryPage> {
                     children: [
                       Text(
                         'История операций',
-                        style: GoogleFonts.inter(
+                        style: TextStyle(fontFamily: 'Inter', 
                           color: primaryTextColor,
                           fontSize: 20,
                           fontWeight: FontWeight.w700,
@@ -243,7 +242,7 @@ class _HistoryPageState extends State<HistoryPage> {
                       const SizedBox(height: 6),
                       Text(
                         'Последние транзакции кошелька',
-                        style: GoogleFonts.inter(
+                        style: TextStyle(fontFamily: 'Inter', 
                           color: mutedTextColor,
                           fontSize: 13,
                         ),
@@ -266,7 +265,7 @@ class _HistoryPageState extends State<HistoryPage> {
                               : const Icon(Icons.refresh_rounded, size: 18),
                           label: Text(
                             'Обновить',
-                            style: GoogleFonts.inter(color: primaryTextColor),
+                            style: TextStyle(fontFamily: 'Inter', color: primaryTextColor),
                           ),
                         ),
                       ),
@@ -274,7 +273,7 @@ class _HistoryPageState extends State<HistoryPage> {
                         const SizedBox(height: 4),
                         Text(
                           'Не удалось загрузить историю: $error',
-                          style: GoogleFonts.inter(
+                          style: TextStyle(fontFamily: 'Inter', 
                             color: const Color(0xFFFF8F8F),
                             fontSize: 12,
                           ),
@@ -344,7 +343,7 @@ Future<void> _copyTxHash(BuildContext context, String hash) async {
       backgroundColor: isDark ? const Color(0xFF1C1F33) : Colors.white,
       content: Text(
         'Хеш скопирован',
-        style: GoogleFonts.inter(
+        style: TextStyle(fontFamily: 'Inter', 
           color: isDark ? Colors.white : const Color(0xFF0F172A),
         ),
       ),

@@ -46,7 +46,7 @@ class _WalletsSheet extends StatelessWidget {
               child: Text(
                 'Пока нет добавленных кошельков',
                 textAlign: TextAlign.center,
-                style: GoogleFonts.inter(color: emptyTextColor, fontSize: 13),
+                style: TextStyle(fontFamily: 'Inter', color: emptyTextColor, fontSize: 13),
               ),
             )
           else
@@ -154,7 +154,7 @@ class _WalletRow extends StatelessWidget {
                           profile.name,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: GoogleFonts.inter(
+                          style: TextStyle(fontFamily: 'Inter', 
                             color: primaryTextColor,
                             fontSize: 16,
                             fontWeight: FontWeight.w700,
@@ -169,7 +169,7 @@ class _WalletRow extends StatelessWidget {
                     profile.addressHex.isEmpty
                         ? '—'
                         : _short(profile.addressHex),
-                    style: GoogleFonts.inter(
+                    style: TextStyle(fontFamily: 'Inter', 
                       color: mutedTextColor,
                       fontSize: 13,
                     ),

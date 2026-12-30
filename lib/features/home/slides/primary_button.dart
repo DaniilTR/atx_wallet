@@ -23,7 +23,7 @@ class _PrimaryButton extends StatelessWidget {
         onPressed: onPressed,
         child: Text(
           label,
-          style: GoogleFonts.inter(
+          style: TextStyle(fontFamily: 'Inter', 
             fontWeight: FontWeight.w700,
             color: Theme.of(context).colorScheme.onPrimary,
           ),

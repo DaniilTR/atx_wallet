@@ -6,7 +6,6 @@ import 'package:flutter/foundation.dart';
 import 'services/auth_scope.dart';
 import 'services/auth_controller.dart';
 import 'features/settings/settings_screen.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'features/auth/start_page.dart';
 import 'features/auth/login_page.dart';
 import 'features/auth/register_page.dart';
@@ -115,7 +114,11 @@ class _AtxWalletAppState extends State<AtxWalletApp> {
       brightness: Brightness.dark,
       scaffoldBackgroundColor: const Color(0xFF14191E),
       useMaterial3: true,
-      textTheme: GoogleFonts.manropeTextTheme(ThemeData.dark().textTheme),
+      // Manrope теперь бандлится локально (assets/fonts), без сетевых запросов google_fonts
+      textTheme: ThemeData.dark().textTheme.apply(
+        fontFamily: 'Manrope',
+        fontFamilyFallback: const ['Inter', 'Roboto', 'sans-serif'],
+      ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: const Color(0xFF1C2233),
@@ -176,7 +179,10 @@ class _AtxWalletAppState extends State<AtxWalletApp> {
       brightness: Brightness.light,
       scaffoldBackgroundColor: const Color(0xFFF7F8FC),
       useMaterial3: true,
-      textTheme: GoogleFonts.manropeTextTheme(ThemeData.light().textTheme),
+      textTheme: ThemeData.light().textTheme.apply(
+        fontFamily: 'Manrope',
+        fontFamilyFallback: const ['Inter', 'Roboto', 'sans-serif'],
+      ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: const Color(0xFFF2F4FA),

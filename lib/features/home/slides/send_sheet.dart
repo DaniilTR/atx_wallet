@@ -113,7 +113,7 @@ class _SendSheetState extends State<_SendSheet> {
         SnackBar(
           content: Text(
             'Транзакция отправлена: $txHash',
-            style: GoogleFonts.inter(
+            style: TextStyle(fontFamily: 'Inter', 
               color: Theme.of(context).brightness == Brightness.dark
                   ? Colors.white
                   : const Color(0xFF0F172A),
@@ -172,7 +172,7 @@ class _SendSheetState extends State<_SendSheet> {
                 alignment: Alignment.centerLeft,
                 child: Text(
                   'С вашего адреса: ${_shortAddress(fromAddress)}',
-                  style: GoogleFonts.inter(
+                  style: TextStyle(fontFamily: 'Inter', 
                     color: isDark
                         ? const Color(0xFF8B96B8)
                         : const Color(0xFF475569),
@@ -186,7 +186,7 @@ class _SendSheetState extends State<_SendSheet> {
               initialValue: token,
               decoration: InputDecoration(
                 labelText: 'Токен',
-                labelStyle: GoogleFonts.inter(color: mutedTextColor),
+                labelStyle: TextStyle(fontFamily: 'Inter', color: mutedTextColor),
                 filled: true,
                 fillColor: fieldFill,
                 border: OutlineInputBorder(
@@ -200,7 +200,7 @@ class _SendSheetState extends State<_SendSheet> {
                       value: t,
                       child: Text(
                         '${t.name} (${t.symbol})',
-                        style: GoogleFonts.inter(color: primaryTextColor),
+                        style: TextStyle(fontFamily: 'Inter', color: primaryTextColor),
                       ),
                     ),
                   )

@@ -1,54 +1,27 @@
 import 'package:flutter/material.dart';
 
-class AnimatedNeonBackground extends StatefulWidget {
+class AnimatedNeonBackground extends StatelessWidget {
   const AnimatedNeonBackground({this.isDark = true, super.key});
 
   final bool isDark;
 
   @override
-  State<AnimatedNeonBackground> createState() => _AnimatedNeonBackgroundState();
-}
-
-class _AnimatedNeonBackgroundState extends State<AnimatedNeonBackground>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _controller;
-
-  @override
-  void initState() {
-    super.initState();
-    _controller = AnimationController(
-      vsync: this,
-      duration: const Duration(seconds: 40),
-    )..repeat();
-  }
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
-
-  @override
   Widget build(BuildContext context) {
-    return AnimatedBuilder(
-      animation: _controller,
-      builder: (context, _) {
-        return SizedBox.expand(
-          child: Stack(
-            children: [
-              // Градиентный фон как база
-              _GradientBackdrop(isDark: widget.isDark),
-              // Плавающие неоновые круги
-              // Лёгкий тёмный вуаль, чтобы контент читался
-              Container(
-                color: widget.isDark
-                    ? Colors.black.withValues(alpha: 0.15)
-                    : Colors.white.withValues(alpha: 0.65),
-              ),
-            ],
+    // Статичный фон без AnimationController: контроллер с repeat() (40s)
+    // перерисовывал неизменный контент каждый кадр вхолостую.
+    return SizedBox.expand(
+      child: Stack(
+        children: [
+          // Градиентный фон как база
+          _GradientBackdrop(isDark: isDark),
+          // Лёгкий вуаль, чтобы контент читался
+          Container(
+            color: isDark
+                ? Colors.black.withValues(alpha: 0.15)
+                : Colors.white.withValues(alpha: 0.65),
           ),
-        );
-      },
+        ],
+      ),
     );
   }
 }

@@ -83,7 +83,7 @@ class _AddWalletSheetState extends State<_AddWalletSheet> {
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(e.toString(), style: GoogleFonts.inter())),
+        SnackBar(content: Text(e.toString(), style: TextStyle(fontFamily: 'Inter'))),
       );
     } finally {
       if (mounted) setState(() => _loading = false);
@@ -126,7 +126,7 @@ class _AddWalletSheetState extends State<_AddWalletSheet> {
               children: [
                 Text(
                   '12 секретных слов',
-                  style: GoogleFonts.inter(color: labelColor, fontSize: 13),
+                  style: TextStyle(fontFamily: 'Inter', color: labelColor, fontSize: 13),
                 ),
                 const SizedBox(height: 6),
                 TextFormField(
@@ -135,11 +135,11 @@ class _AddWalletSheetState extends State<_AddWalletSheet> {
                   minLines: 3,
                   maxLines: 5,
                   textInputAction: TextInputAction.done,
-                  style: GoogleFonts.inter(color: textColor),
+                  style: TextStyle(fontFamily: 'Inter', color: textColor),
                   decoration: InputDecoration(
                     hintText:
                         'Введите 12 слов через пробел чтобы импортировать, или оставьте пустым для создания нового кошелька',
-                    hintStyle: GoogleFonts.inter(color: hintColor),
+                    hintStyle: TextStyle(fontFamily: 'Inter', color: hintColor),
                     filled: true,
                     fillColor: fillColor,
                     prefixIcon: Icon(

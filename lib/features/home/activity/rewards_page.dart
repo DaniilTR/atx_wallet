@@ -22,34 +22,16 @@ class _RewardsPageState extends State<RewardsPage>
   late final NewsService _newsService;
   late Future<NewsFeed> _newsFuture;
 
-  // Daily bonus timer
-  Timer? _bonusTimer;
-  Duration _bonusCountdown = const Duration(hours: 8, minutes: 23, seconds: 45);
-  bool _bonusClaimed = false;
-
   @override
   void initState() {
     super.initState();
     _innerTab = TabController(length: 5, vsync: this);
     _newsService = NewsService();
     _newsFuture = _newsService.fetchCointelegraph(limit: 15);
-    _startBonusTimer();
-  }
-
-  void _startBonusTimer() {
-    _bonusTimer = Timer.periodic(const Duration(seconds: 1), (_) {
-      if (!mounted) return;
-      setState(() {
-        if (_bonusCountdown.inSeconds > 0) {
-          _bonusCountdown -= const Duration(seconds: 1);
-        }
-      });
-    });
   }
 
   @override
   void dispose() {
-    _bonusTimer?.cancel();
     _innerTab.dispose();
     _newsService.dispose();
     super.dispose();
@@ -99,13 +81,6 @@ class _RewardsPageState extends State<RewardsPage>
     String two(int v) => v.toString().padLeft(2, '0');
     return '${two(local.day)}.${two(local.month)}.${local.year} '
         '${two(local.hour)}:${two(local.minute)}';
-  }
-
-  String _formatCountdown(Duration d) {
-    final h = d.inHours.toString().padLeft(2, '0');
-    final m = (d.inMinutes % 60).toString().padLeft(2, '0');
-    final s = (d.inSeconds % 60).toString().padLeft(2, '0');
-    return '$h:$m:$s';
   }
 
   Future<void> _openNewsUrl(String url) async {
@@ -183,7 +158,7 @@ class _RewardsPageState extends State<RewardsPage>
                         const SizedBox(width: 4),
                         Text(
                           dateText,
-                          style: GoogleFonts.inter(
+                          style: TextStyle(fontFamily: 'Inter', 
                             color: secondaryTextColor,
                             fontSize: 11,
                             fontWeight: FontWeight.w500,
@@ -194,7 +169,7 @@ class _RewardsPageState extends State<RewardsPage>
                           children: [
                             Text(
                               'Читать',
-                              style: GoogleFonts.inter(
+                              style: TextStyle(fontFamily: 'Inter', 
                                 color: accent[0],
                                 fontSize: 11,
                                 fontWeight: FontWeight.w600,
@@ -213,7 +188,7 @@ class _RewardsPageState extends State<RewardsPage>
                     const SizedBox(height: 8),
                     Text(
                       item.title,
-                      style: GoogleFonts.inter(
+                      style: TextStyle(fontFamily: 'Inter', 
                         color: primaryTextColor,
                         fontSize: 14,
                         fontWeight: FontWeight.w700,
@@ -226,7 +201,7 @@ class _RewardsPageState extends State<RewardsPage>
                         item.summary.trim(),
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
-                        style: GoogleFonts.inter(
+                        style: TextStyle(fontFamily: 'Inter', 
                           color: secondaryTextColor,
                           fontSize: 12,
                           height: 1.4,
@@ -347,11 +322,11 @@ class _RewardsPageState extends State<RewardsPage>
                         ],
                       ),
                       indicatorSize: TabBarIndicatorSize.tab,
-                      labelStyle: GoogleFonts.inter(
+                      labelStyle: TextStyle(fontFamily: 'Inter', 
                         fontSize: 13,
                         fontWeight: FontWeight.w700,
                       ),
-                      unselectedLabelStyle: GoogleFonts.inter(
+                      unselectedLabelStyle: TextStyle(fontFamily: 'Inter', 
                         fontSize: 13,
                         fontWeight: FontWeight.w500,
                       ),
@@ -421,14 +396,10 @@ class _RewardsPageState extends State<RewardsPage>
           levelName: 'Бронзовый',
         ),
         const SizedBox(height: 18),
-        _DailyBonusCard(
-          countdown: _bonusCountdown,
-          claimed: _bonusClaimed,
-          formatted: _formatCountdown(_bonusCountdown),
-          onClaim: (!_bonusClaimed && _bonusCountdown.inSeconds == 0)
-              ? () => setState(() => _bonusClaimed = true)
-              : null,
-        ),
+        // Таймер ежедневного бонуса вынесен в изолированный виджет:
+        // раньше таймер каждую секунду вызывал setState и перерисовывал
+        // всю страницу наград, теперь перерисовывается только карточка.
+        const _DailyBonusTimerCard(),
         const SizedBox(height: 22),
         const _SectionTitle(
           title: 'Достижения',
@@ -491,7 +462,7 @@ class _RewardsPageState extends State<RewardsPage>
       children: [
         Text(
           'Задания',
-          style: GoogleFonts.inter(
+          style: TextStyle(fontFamily: 'Inter', 
             color: primaryTextColor,
             fontSize: 22,
             fontWeight: FontWeight.w700,
@@ -500,12 +471,12 @@ class _RewardsPageState extends State<RewardsPage>
         const SizedBox(height: 4),
         Text(
           'Выполняй квесты и получай XP',
-          style: GoogleFonts.inter(color: secondaryTextColor, fontSize: 13),
+          style: TextStyle(fontFamily: 'Inter', color: secondaryTextColor, fontSize: 13),
         ),
         const SizedBox(height: 20),
         Text(
           'Ежедневные',
-          style: GoogleFonts.inter(
+          style: TextStyle(fontFamily: 'Inter', 
             color: primaryTextColor,
             fontSize: 15,
             fontWeight: FontWeight.w700,
@@ -519,7 +490,7 @@ class _RewardsPageState extends State<RewardsPage>
         const SizedBox(height: 10),
         Text(
           'Еженедельные',
-          style: GoogleFonts.inter(
+          style: TextStyle(fontFamily: 'Inter', 
             color: primaryTextColor,
             fontSize: 15,
             fontWeight: FontWeight.w700,
@@ -542,7 +513,7 @@ class _RewardsPageState extends State<RewardsPage>
       children: [
         Text(
           'Стейкинг',
-          style: GoogleFonts.inter(
+          style: TextStyle(fontFamily: 'Inter', 
             color: primaryTextColor,
             fontSize: 22,
             fontWeight: FontWeight.w700,
@@ -551,7 +522,7 @@ class _RewardsPageState extends State<RewardsPage>
         const SizedBox(height: 4),
         Text(
           'Зарабатывай на своих активах',
-          style: GoogleFonts.inter(color: secondaryTextColor, fontSize: 13),
+          style: TextStyle(fontFamily: 'Inter', color: secondaryTextColor, fontSize: 13),
         ),
         const SizedBox(height: 16),
         GlassCard(
@@ -565,7 +536,7 @@ class _RewardsPageState extends State<RewardsPage>
                   children: [
                     Text(
                       'Всего в стейкинге',
-                      style: GoogleFonts.inter(
+                      style: TextStyle(fontFamily: 'Inter', 
                         color: const Color(0xFF9AA8D1),
                         fontSize: 12,
                         fontWeight: FontWeight.w600,
@@ -574,7 +545,7 @@ class _RewardsPageState extends State<RewardsPage>
                     const SizedBox(height: 6),
                     Text(
                       '0.00 ETH',
-                      style: GoogleFonts.inter(
+                      style: TextStyle(fontFamily: 'Inter', 
                         color: Colors.white,
                         fontSize: 20,
                         fontWeight: FontWeight.w800,
@@ -596,7 +567,7 @@ class _RewardsPageState extends State<RewardsPage>
                 ),
                 child: Text(
                   'Застейкать',
-                  style: GoogleFonts.inter(
+                  style: TextStyle(fontFamily: 'Inter', 
                     color: Colors.white,
                     fontSize: 13,
                     fontWeight: FontWeight.w700,
@@ -609,7 +580,7 @@ class _RewardsPageState extends State<RewardsPage>
         const SizedBox(height: 20),
         Text(
           'Доступные пулы',
-          style: GoogleFonts.inter(
+          style: TextStyle(fontFamily: 'Inter', 
             color: primaryTextColor,
             fontSize: 15,
             fontWeight: FontWeight.w700,
@@ -623,7 +594,7 @@ class _RewardsPageState extends State<RewardsPage>
         const SizedBox(height: 10),
         Text(
           'Активные позиции',
-          style: GoogleFonts.inter(
+          style: TextStyle(fontFamily: 'Inter', 
             color: primaryTextColor,
             fontSize: 15,
             fontWeight: FontWeight.w700,
@@ -643,7 +614,7 @@ class _RewardsPageState extends State<RewardsPage>
               const SizedBox(height: 10),
               Text(
                 'Нет активных позиций',
-                style: GoogleFonts.inter(
+                style: TextStyle(fontFamily: 'Inter', 
                   color: const Color(0xFF9AA8D1),
                   fontSize: 14,
                 ),
@@ -671,7 +642,7 @@ class _RewardsPageState extends State<RewardsPage>
       children: [
         Text(
           'Рефералы',
-          style: GoogleFonts.inter(
+          style: TextStyle(fontFamily: 'Inter', 
             color: primaryTextColor,
             fontSize: 22,
             fontWeight: FontWeight.w700,
@@ -680,7 +651,7 @@ class _RewardsPageState extends State<RewardsPage>
         const SizedBox(height: 4),
         Text(
           'Приглашай друзей — получай XP',
-          style: GoogleFonts.inter(color: secondaryTextColor, fontSize: 13),
+          style: TextStyle(fontFamily: 'Inter', color: secondaryTextColor, fontSize: 13),
         ),
         const SizedBox(height: 16),
         // Referral link card
@@ -692,7 +663,7 @@ class _RewardsPageState extends State<RewardsPage>
             children: [
               Text(
                 'Твоя реферальная ссылка',
-                style: GoogleFonts.inter(
+                style: TextStyle(fontFamily: 'Inter', 
                   color: const Color(0xFF9AA8D1),
                   fontSize: 12,
                   fontWeight: FontWeight.w600,
@@ -714,7 +685,7 @@ class _RewardsPageState extends State<RewardsPage>
                       ),
                       child: Text(
                         'https://atx.app/ref/you',
-                        style: GoogleFonts.inter(
+                        style: TextStyle(fontFamily: 'Inter', 
                           color: const Color(0xFF9FB1FF),
                           fontSize: 13,
                         ),
@@ -767,7 +738,7 @@ class _RewardsPageState extends State<RewardsPage>
         const SizedBox(height: 20),
         Text(
           'Условия программы',
-          style: GoogleFonts.inter(
+          style: TextStyle(fontFamily: 'Inter', 
             color: primaryTextColor,
             fontSize: 15,
             fontWeight: FontWeight.w700,
@@ -793,7 +764,7 @@ class _RewardsPageState extends State<RewardsPage>
                       ),
                       child: Text(
                         conditions[i].xp,
-                        style: GoogleFonts.inter(
+                        style: TextStyle(fontFamily: 'Inter', 
                           color: const Color(0xFF7CF8A5),
                           fontSize: 12,
                           fontWeight: FontWeight.w700,
@@ -804,7 +775,7 @@ class _RewardsPageState extends State<RewardsPage>
                     Expanded(
                       child: Text(
                         conditions[i].description,
-                        style: GoogleFonts.inter(
+                        style: TextStyle(fontFamily: 'Inter', 
                           color: const Color(0xFF9AA8D1),
                           fontSize: 13,
                         ),
@@ -831,7 +802,7 @@ class _RewardsPageState extends State<RewardsPage>
               const SizedBox(height: 10),
               Text(
                 'Нет приглашённых пользователей',
-                style: GoogleFonts.inter(
+                style: TextStyle(fontFamily: 'Inter', 
                   color: const Color(0xFF9AA8D1),
                   fontSize: 14,
                 ),
@@ -881,7 +852,7 @@ class _RewardsPageState extends State<RewardsPage>
                   children: [
                     Text(
                       'Не удалось загрузить новости',
-                      style: GoogleFonts.inter(
+                      style: TextStyle(fontFamily: 'Inter', 
                         color: primaryTextColor,
                         fontSize: 15,
                         fontWeight: FontWeight.w700,
@@ -890,7 +861,7 @@ class _RewardsPageState extends State<RewardsPage>
                     const SizedBox(height: 8),
                     Text(
                       '${snapshot.error}',
-                      style: GoogleFonts.inter(
+                      style: TextStyle(fontFamily: 'Inter', 
                         color: secondaryTextColor,
                         fontSize: 12,
                       ),
@@ -925,7 +896,7 @@ class _RewardsPageState extends State<RewardsPage>
                   padding: const EdgeInsets.all(16),
                   child: Text(
                     'Пока нет новостей',
-                    style: GoogleFonts.inter(
+                    style: TextStyle(fontFamily: 'Inter', 
                       color: primaryTextColor,
                       fontSize: 14,
                       fontWeight: FontWeight.w600,
@@ -958,7 +929,7 @@ class _RewardsPageState extends State<RewardsPage>
             children: [
               Text(
                 'Крипто-новости',
-                style: GoogleFonts.inter(
+                style: TextStyle(fontFamily: 'Inter', 
                   color: primaryTextColor,
                   fontSize: 22,
                   fontWeight: FontWeight.w700,
@@ -975,7 +946,7 @@ class _RewardsPageState extends State<RewardsPage>
                   const SizedBox(width: 4),
                   Text(
                     'Cointelegraph RU',
-                    style: GoogleFonts.inter(
+                    style: TextStyle(fontFamily: 'Inter', 
                       color: const Color(0xFF9AA8D1),
                       fontSize: 12,
                       fontWeight: FontWeight.w600,
@@ -1080,7 +1051,7 @@ class _StatCard extends StatelessWidget {
         children: [
           Text(
             title,
-            style: GoogleFonts.inter(
+            style: TextStyle(fontFamily: 'Inter', 
               color: const Color(0xFF9AA8D1),
               fontSize: 12,
               fontWeight: FontWeight.w600,
@@ -1089,7 +1060,7 @@ class _StatCard extends StatelessWidget {
           const SizedBox(height: 10),
           Text(
             value,
-            style: GoogleFonts.inter(
+            style: TextStyle(fontFamily: 'Inter', 
               color: Colors.white,
               fontSize: 16,
               fontWeight: FontWeight.w700,
@@ -1115,7 +1086,7 @@ class _SectionTitle extends StatelessWidget {
       children: [
         Text(
           title,
-          style: GoogleFonts.inter(
+          style: TextStyle(fontFamily: 'Inter', 
             color: Colors.white,
             fontSize: 16,
             fontWeight: FontWeight.w700,
@@ -1124,7 +1095,7 @@ class _SectionTitle extends StatelessWidget {
         const SizedBox(height: 4),
         Text(
           subtitle,
-          style: GoogleFonts.inter(
+          style: TextStyle(fontFamily: 'Inter', 
             color: const Color(0xFF8E99C0),
             fontSize: 12,
           ),
@@ -1155,7 +1126,7 @@ class _RequirementChip extends StatelessWidget {
           const SizedBox(width: 6),
           Text(
             text,
-            style: GoogleFonts.inter(
+            style: TextStyle(fontFamily: 'Inter', 
               color: const Color(0xFFF2E7C8),
               fontSize: 11,
               fontWeight: FontWeight.w600,
@@ -1240,7 +1211,7 @@ class _RewardCard extends StatelessWidget {
                 child: Center(
                   child: Text(
                     item.title,
-                    style: GoogleFonts.inter(
+                    style: TextStyle(fontFamily: 'Inter', 
                       color: Colors.white,
                       fontSize: 22,
                       fontWeight: FontWeight.w800,
@@ -1271,7 +1242,7 @@ class _RewardCard extends StatelessWidget {
                         const SizedBox(width: 4),
                         Text(
                           item.badge!,
-                          style: GoogleFonts.inter(
+                          style: TextStyle(fontFamily: 'Inter', 
                             color: Colors.white,
                             fontSize: 10,
                             fontWeight: FontWeight.w700,
@@ -1286,7 +1257,7 @@ class _RewardCard extends StatelessWidget {
           const SizedBox(height: 10),
           Text(
             item.subtitle,
-            style: GoogleFonts.inter(
+            style: TextStyle(fontFamily: 'Inter', 
               color: Colors.white,
               fontSize: 12,
               fontWeight: FontWeight.w600,
@@ -1295,7 +1266,7 @@ class _RewardCard extends StatelessWidget {
           const SizedBox(height: 6),
           Text(
             item.xpCost,
-            style: GoogleFonts.inter(
+            style: TextStyle(fontFamily: 'Inter', 
               color: const Color(0xFF9FB1FF),
               fontSize: 12,
               fontWeight: FontWeight.w600,
@@ -1318,7 +1289,7 @@ class _RewardCard extends StatelessWidget {
               ),
               child: Text(
                 'View',
-                style: GoogleFonts.inter(fontWeight: FontWeight.w700),
+                style: TextStyle(fontFamily: 'Inter', fontWeight: FontWeight.w700),
               ),
             ),
           ),
@@ -1356,7 +1327,7 @@ class _TrustCard extends StatelessWidget {
               children: [
                 Text(
                   'Alpha rewards',
-                  style: GoogleFonts.inter(
+                  style: TextStyle(fontFamily: 'Inter', 
                     color: Colors.white,
                     fontWeight: FontWeight.w700,
                   ),
@@ -1365,7 +1336,7 @@ class _TrustCard extends StatelessWidget {
                 Text(
                   'Получите доступ к закрытым бонусам и\n'
                   'персональным предложениям.',
-                  style: GoogleFonts.inter(
+                  style: TextStyle(fontFamily: 'Inter', 
                     color: const Color(0xFF8E99C0),
                     fontSize: 12,
                   ),
@@ -1407,7 +1378,7 @@ class _LevelProgressBar extends StatelessWidget {
             children: [
               Text(
                 'Прогресс до $levelName',
-                style: GoogleFonts.inter(
+                style: TextStyle(fontFamily: 'Inter', 
                   color: const Color(0xFF9AA8D1),
                   fontSize: 12,
                   fontWeight: FontWeight.w600,
@@ -1416,7 +1387,7 @@ class _LevelProgressBar extends StatelessWidget {
               const Spacer(),
               Text(
                 '$current / $target XP',
-                style: GoogleFonts.inter(
+                style: TextStyle(fontFamily: 'Inter', 
                   color: Colors.white,
                   fontSize: 12,
                   fontWeight: FontWeight.w700,
@@ -1458,6 +1429,59 @@ class _LevelProgressBar extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// Изолированная карточка ежедневного бонуса с собственным таймером.
+/// Секундный тик перерисовывает только этот виджет, а не всю страницу.
+class _DailyBonusTimerCard extends StatefulWidget {
+  const _DailyBonusTimerCard();
+
+  @override
+  State<_DailyBonusTimerCard> createState() => _DailyBonusTimerCardState();
+}
+
+class _DailyBonusTimerCardState extends State<_DailyBonusTimerCard> {
+  Timer? _timer;
+  Duration _countdown = const Duration(hours: 8, minutes: 23, seconds: 45);
+  bool _claimed = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _timer = Timer.periodic(const Duration(seconds: 1), (_) {
+      if (!mounted) return;
+      setState(() {
+        if (_countdown.inSeconds > 0) {
+          _countdown -= const Duration(seconds: 1);
+        }
+      });
+    });
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
+
+  String _formatCountdown(Duration d) {
+    final h = d.inHours.toString().padLeft(2, '0');
+    final m = (d.inMinutes % 60).toString().padLeft(2, '0');
+    final s = (d.inSeconds % 60).toString().padLeft(2, '0');
+    return '$h:$m:$s';
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return _DailyBonusCard(
+      countdown: _countdown,
+      claimed: _claimed,
+      formatted: _formatCountdown(_countdown),
+      onClaim: (!_claimed && _countdown.inSeconds == 0)
+          ? () => setState(() => _claimed = true)
+          : null,
     );
   }
 }
@@ -1523,7 +1547,7 @@ class _DailyBonusCard extends StatelessWidget {
               children: [
                 Text(
                   'Ежедневный бонус',
-                  style: GoogleFonts.inter(
+                  style: TextStyle(fontFamily: 'Inter', 
                     color: Colors.white,
                     fontSize: 14,
                     fontWeight: FontWeight.w700,
@@ -1536,7 +1560,7 @@ class _DailyBonusCard extends StatelessWidget {
                       : canClaim
                       ? 'Доступен прямо сейчас!'
                       : 'Следующий через $formatted',
-                  style: GoogleFonts.inter(
+                  style: TextStyle(fontFamily: 'Inter', 
                     color: const Color(0xFF9AA8D1),
                     fontSize: 12,
                   ),
@@ -1565,7 +1589,7 @@ class _DailyBonusCard extends StatelessWidget {
                     : canClaim
                     ? '+10 XP'
                     : formatted,
-                style: GoogleFonts.inter(
+                style: TextStyle(fontFamily: 'Inter', 
                   color: canClaim ? Colors.white : const Color(0xFF4A5578),
                   fontSize: 13,
                   fontWeight: FontWeight.w700,
@@ -1679,7 +1703,7 @@ class _AchievementTile extends StatelessWidget {
             Text(
               achievement.label,
               textAlign: TextAlign.center,
-              style: GoogleFonts.inter(
+              style: TextStyle(fontFamily: 'Inter', 
                 color: Colors.white,
                 fontSize: 10,
                 fontWeight: FontWeight.w600,
@@ -1812,7 +1836,7 @@ class _QuestCard extends StatelessWidget {
               children: [
                 Text(
                   quest.title,
-                  style: GoogleFonts.inter(
+                  style: TextStyle(fontFamily: 'Inter', 
                     color: quest.done ? const Color(0xFF9AA8D1) : Colors.white,
                     fontSize: 14,
                     fontWeight: FontWeight.w700,
@@ -1823,7 +1847,7 @@ class _QuestCard extends StatelessWidget {
                 const SizedBox(height: 3),
                 Text(
                   quest.description,
-                  style: GoogleFonts.inter(
+                  style: TextStyle(fontFamily: 'Inter', 
                     color: const Color(0xFF8E99C0),
                     fontSize: 11,
                   ),
@@ -1847,7 +1871,7 @@ class _QuestCard extends StatelessWidget {
             ),
             child: Text(
               '+${quest.xp} XP',
-              style: GoogleFonts.inter(
+              style: TextStyle(fontFamily: 'Inter', 
                 color: quest.done
                     ? const Color(0xFF7CF8A5)
                     : const Color(0xFF9FB1FF),
@@ -1928,7 +1952,7 @@ class _StakingPoolCard extends StatelessWidget {
             child: Center(
               child: Text(
                 pool.token,
-                style: GoogleFonts.inter(
+                style: TextStyle(fontFamily: 'Inter', 
                   color: Colors.white,
                   fontSize: 12,
                   fontWeight: FontWeight.w800,
@@ -1943,7 +1967,7 @@ class _StakingPoolCard extends StatelessWidget {
               children: [
                 Text(
                   pool.token,
-                  style: GoogleFonts.inter(
+                  style: TextStyle(fontFamily: 'Inter', 
                     color: Colors.white,
                     fontSize: 15,
                     fontWeight: FontWeight.w700,
@@ -1952,7 +1976,7 @@ class _StakingPoolCard extends StatelessWidget {
                 const SizedBox(height: 3),
                 Text(
                   '${pool.duration} · ${pool.min}',
-                  style: GoogleFonts.inter(
+                  style: TextStyle(fontFamily: 'Inter', 
                     color: const Color(0xFF8E99C0),
                     fontSize: 11,
                   ),
@@ -1965,7 +1989,7 @@ class _StakingPoolCard extends StatelessWidget {
             children: [
               Text(
                 pool.apy,
-                style: GoogleFonts.inter(
+                style: TextStyle(fontFamily: 'Inter', 
                   color: const Color(0xFF7CF8A5),
                   fontSize: 16,
                   fontWeight: FontWeight.w800,
@@ -1974,7 +1998,7 @@ class _StakingPoolCard extends StatelessWidget {
               const SizedBox(height: 2),
               Text(
                 'APY',
-                style: GoogleFonts.inter(
+                style: TextStyle(fontFamily: 'Inter', 
                   color: const Color(0xFF9AA8D1),
                   fontSize: 11,
                   fontWeight: FontWeight.w600,
@@ -1993,7 +2017,7 @@ class _StakingPoolCard extends StatelessWidget {
             ),
             child: Text(
               'Войти',
-              style: GoogleFonts.inter(
+              style: TextStyle(fontFamily: 'Inter', 
                 color: Colors.white,
                 fontSize: 12,
                 fontWeight: FontWeight.w700,

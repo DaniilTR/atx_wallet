@@ -1,5 +1,3 @@
-import 'dart:ui';
-
 import 'package:flutter/material.dart';
 
 class BottomNav extends StatelessWidget {
@@ -30,81 +28,77 @@ class BottomNav extends StatelessWidget {
         children: [
           Padding(
             padding: EdgeInsets.fromLTRB(14, 8, 14, bottomPadding + 10),
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(28),
-              child: BackdropFilter(
-                filter: ImageFilter.blur(sigmaX: 18, sigmaY: 18),
-                child: Container(
-                  height: 68,
-                  decoration: BoxDecoration(
-                    color: isDark
-                        ? Colors.white.withValues(alpha: 0.09)
-                        : Colors.white.withValues(alpha: 0.68),
-                    borderRadius: BorderRadius.circular(28),
-                    border: Border.all(
-                      color: isDark
-                          ? Colors.white.withValues(alpha: 0.15)
-                          : Colors.white.withValues(alpha: 0.9),
-                    ),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withValues(
-                          alpha: isDark ? 0.24 : 0.10,
-                        ),
-                        blurRadius: 26,
-                        offset: const Offset(0, 12),
-                      ),
-                    ],
-                  ),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: _NavItem(
-                          icon: Icons.home_rounded,
-                          label: 'Главная',
-                          active: index == 0,
-                          onTap: () => onChanged(0),
-                          activeColor: activeColor,
-                          inactiveColor: inactiveColor,
-                        ),
-                      ),
-                      Expanded(
-                        child: _NavItem(
-                          icon: Icons.pie_chart_rounded,
-                          label: 'Рынок',
-                          active: index == 1,
-                          onTap: () => onChanged(1),
-                          activeColor: activeColor,
-                          inactiveColor: inactiveColor,
-                        ),
-                      ),
-                      _CenterAction(
-                        onTap: onQrTap,
-                        isDark: isDark,
-                      ),
-                      Expanded(
-                        child: _NavItem(
-                          icon: Icons.local_activity_rounded,
-                          label: 'Награды',
-                          active: index == 2,
-                          onTap: () => onChanged(2),
-                          activeColor: activeColor,
-                          inactiveColor: inactiveColor,
-                        ),
-                      ),
-                      Expanded(
-                        child: _NavItem(
-                          icon: Icons.history_rounded,
-                          label: 'История',
-                          active: index == 3,
-                          onTap: () => onChanged(3),
-                          activeColor: activeColor,
-                          inactiveColor: inactiveColor,
-                        ),
-                      ),
-                    ],
-                  ),
+            // Без BackdropFilter: персистентный blur рисовал каждый кадр.
+            // Почти непросвечивающий фон визуально эквивалентен «стеклу».
+            child: Container(
+              height: 68,
+              decoration: BoxDecoration(
+                color: isDark
+                    ? const Color(0xF01E242E)
+                    : Colors.white.withValues(alpha: 0.94),
+                borderRadius: BorderRadius.circular(28),
+                border: Border.all(
+                  color: isDark
+                      ? Colors.white.withValues(alpha: 0.15)
+                      : Colors.white.withValues(alpha: 0.9),
                 ),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withValues(
+                      alpha: isDark ? 0.24 : 0.10,
+                    ),
+                    blurRadius: 26,
+                    offset: const Offset(0, 12),
+                  ),
+                ],
+              ),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: _NavItem(
+                      icon: Icons.home_rounded,
+                      label: 'Главная',
+                      active: index == 0,
+                      onTap: () => onChanged(0),
+                      activeColor: activeColor,
+                      inactiveColor: inactiveColor,
+                    ),
+                  ),
+                  Expanded(
+                    child: _NavItem(
+                      icon: Icons.pie_chart_rounded,
+                      label: 'Рынок',
+                      active: index == 1,
+                      onTap: () => onChanged(1),
+                      activeColor: activeColor,
+                      inactiveColor: inactiveColor,
+                    ),
+                  ),
+                  _CenterAction(
+                    onTap: onQrTap,
+                    isDark: isDark,
+                  ),
+                  Expanded(
+                    child: _NavItem(
+                      icon: Icons.local_activity_rounded,
+                      label: 'Награды',
+                      active: index == 2,
+                      onTap: () => onChanged(2),
+                      activeColor: activeColor,
+                      inactiveColor: inactiveColor,
+                    ),
+                  ),
+                  Expanded(
+                    child: _NavItem(
+                      icon: Icons.history_rounded,
+                      label: 'История',
+                      active: index == 3,
+                      onTap: () => onChanged(3),
+                      activeColor: activeColor,
+                      inactiveColor: inactiveColor,
+                    ),
+                  ),
+                ],
               ),
             ),
           ),
@@ -126,7 +120,7 @@ class _CenterAction extends StatelessWidget {
       onTap: onTap,
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 4),
-        child: Container(
+        child: SizedBox(
           width: 58,
           height: 58,
           child: CustomPaint(

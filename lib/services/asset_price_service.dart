@@ -15,6 +15,13 @@ String _joinBasePath(Uri base, String endpointPath) {
   return basePath.isEmpty ? ep : '$basePath$ep';
 }
 
+class _CacheEntry {
+  const _CacheEntry({required this.prices, required this.fetchedAt});
+
+  final Map<String, double> prices;
+  final DateTime fetchedAt;
+}
+
 /// Сервис получения цен активов через публичный API CoinGecko.
 ///
 /// Зачем он нужен:
@@ -32,10 +39,41 @@ class AssetPriceService {
 
   final http.Client _httpClient;
 
+  // Прямой CoinGecko жёстко лимитирует частоту запросов (публичный API),
+  // поэтому кэшируем цены на [kCacheTtl], а при ошибке/лимите отдаём
+  // последний успешный ответ, даже если он протух (stale-while-error).
+  static const Duration kCacheTtl = Duration(minutes: 5);
+
+  final Map<String, _CacheEntry> _priceCache = {};
+  DateTime? _lastRequestAt;
+
+  /// Минимальный интервал между реальными сетевыми запросами,
+  /// чтобы не дёргать CoinGecko при частых вызовах refreshBalances.
+  static const Duration kMinRequestGap = Duration(seconds: 30);
+
   Future<Map<String, double>> fetchUsdPrices({
     required Set<String> coinGeckoIds,
   }) async {
     if (coinGeckoIds.isEmpty) return <String, double>{};
+
+    final cacheKey = (coinGeckoIds.toList()..sort()).join(',');
+
+    // 1) Свежий кэш — отвечаем без сети.
+    final now = DateTime.now();
+    final cached = _priceCache[cacheKey];
+    if (cached != null &&
+        now.difference(cached.fetchedAt) < kCacheTtl &&
+        cached.prices.isNotEmpty) {
+      return cached.prices;
+    }
+
+    // 2) Троттлинг: если прошлый запрос был недавно и кэша нет —
+    // не пилим CoinGecko, а вернём что есть (возможно, stale).
+    final last = _lastRequestAt;
+    if (last != null && now.difference(last) < kMinRequestGap) {
+      if (cached != null) return cached.prices;
+      throw StateError('CoinGecko: слишком частые запросы, попробуйте позже');
+    }
 
     // Endpoint CoinGecko для простых цен:
     // GET /api/v3/simple/price?ids=...&vs_currencies=usd
@@ -51,9 +89,12 @@ class AssetPriceService {
       if (uri.host.contains('ngrok')) 'ngrok-skip-browser-warning': 'true',
     };
 
+    _lastRequestAt = DateTime.now();
     final res = await _httpClient.get(uri, headers: headers);
 
     if (res.statusCode != 200) {
+      // Лимит/ошибка: если есть хоть какой-то кэш — используем его.
+      if (cached != null) return cached.prices;
       throw StateError('Ошибка API цен (${res.statusCode})');
     }
 
@@ -73,6 +114,10 @@ class AssetPriceService {
           out[id] = price;
         }
       }
+    }
+
+    if (out.isNotEmpty) {
+      _priceCache[cacheKey] = _CacheEntry(prices: out, fetchedAt: now);
     }
 
     return out;

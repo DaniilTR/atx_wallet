@@ -61,7 +61,7 @@ class _SheetContainer extends StatelessWidget {
                       children: [
                         Text(
                           title,
-                          style: GoogleFonts.inter(
+                          style: TextStyle(fontFamily: 'Inter', 
                             color: titleColor,
                             fontSize: 20,
                             fontWeight: FontWeight.w700,
@@ -71,7 +71,7 @@ class _SheetContainer extends StatelessWidget {
                           const SizedBox(height: 6),
                           Text(
                             subtitle!,
-                            style: GoogleFonts.inter(
+                            style: TextStyle(fontFamily: 'Inter', 
                               color: subtitleColor,
                               fontSize: 13,
                             ),

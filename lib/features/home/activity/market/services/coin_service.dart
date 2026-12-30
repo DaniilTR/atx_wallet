@@ -16,8 +16,21 @@ String _joinBasePath(Uri base, String endpointPath) {
 }
 
 class CoinService {
+  // Прямой CoinGecko лимитирует частоту запросов, поэтому кэшируем
+  // результат на несколько минут (временно, пока основной API не починен).
+  static const Duration _cacheTtl = Duration(minutes: 5);
+  static List<Coin>? _cachedCoins;
+  static DateTime? _cachedAt;
+
   // Returns a list of coins fetched from CoinGecko markets endpoint (single call with sparkline)
   static Future<List<Coin>> fetchTopCoins() async {
+    final now = DateTime.now();
+    final cached = _cachedCoins;
+    if (cached != null &&
+        _cachedAt != null &&
+        now.difference(_cachedAt!) < _cacheTtl) {
+      return cached;
+    }
     const order = [
       'ethereum',
       'bitcoin',
@@ -51,6 +64,8 @@ class CoinService {
 
     final res = await http.get(uri, headers: headers);
     if (res.statusCode != 200) {
+      // При лимите/ошибке отдаём последний кэш, если он есть.
+      if (cached != null) return cached;
       throw Exception('Failed to load coin prices (${res.statusCode})');
     }
 
@@ -62,9 +77,14 @@ class CoinService {
         ),
     };
 
-    return [
+    final result = [
       for (final id in order)
         if (byId[id] != null) byId[id]!,
     ];
+    if (result.isNotEmpty) {
+      _cachedCoins = result;
+      _cachedAt = now;
+    }
+    return result;
   }
 }
