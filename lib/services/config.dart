@@ -2,7 +2,8 @@
 // Глобальная конфигурация клиента.
 // При необходимости переопределяйте через --dart-define.
 
-/// DEV storage для локального кошелька (по умолчанию включён, отключайте в релизе через --dart-define).
+/// DEV storage для локального кошелька (по умолчанию выключен в целях безопасности).
+/// Для DEV-тестов на Web включайте явно: --dart-define DEV_WALLET_STORAGE=true
 const bool kEnableDevWalletStorage = bool.fromEnvironment(
   'DEV_WALLET_STORAGE',
   defaultValue: false,

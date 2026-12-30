@@ -12,6 +12,7 @@ android {
     // Android package/namespace (must contain dots; do not use com.example for Play Console)
     namespace = "com.atx.wallet"
     compileSdk = flutter.compileSdkVersion
+    buildToolsVersion = "36.0.0"
     ndkVersion = flutter.ndkVersion
 
     packaging {
